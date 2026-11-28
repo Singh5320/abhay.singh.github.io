@@ -22,17 +22,24 @@ export function SiteLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to content</a>
-      <header className="border-b border-line bg-surface">
+      <header>
         <Container className="py-6 sm:py-8">
-          <Link to="/" className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight">Product Management Portfolio</Link>
-          <div className="mt-4"><SiteNavigation /></div>
+          <SiteNavigation />
         </Container>
       </header>
-      <main id="main-content" ref={main} tabIndex={-1} className="flex-1 focus:outline-none">
-        <Container className="py-12 sm:py-16"><Outlet /></Container>
-      </main>
-      <footer className="border-t border-line">
-        <Container className="py-6 text-sm leading-relaxed text-muted">Portfolio in progress. Content coming soon.</Container>
+      <Container className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col overflow-hidden rounded-shell border border-line bg-surface shadow-shell">
+          <div className="flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line bg-soft/50 px-6 py-4 sm:px-10">
+            <Link to="/" className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight">Product Management Portfolio</Link>
+            <span className="text-sm text-muted">In progress</span>
+          </div>
+          <main id="main-content" ref={main} tabIndex={-1} className="flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14">
+            <Outlet />
+          </main>
+        </div>
+      </Container>
+      <footer>
+        <Container className="py-6 text-center text-sm leading-relaxed text-muted">Portfolio in progress. Content coming soon.</Container>
       </footer>
     </div>
   )

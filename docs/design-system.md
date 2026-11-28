@@ -13,10 +13,13 @@ The foundation establishes replaceable structure. Color, typography, component a
 | `line`, `focus` | Dividers and keyboard focus |
 | `font-sans` | Local system font stack; no external font request |
 | `radius-control`, `radius-panel` | Small controls and larger panels |
+| `radius-shell`, `shadow-shell` | Outer application frame |
 | `container-site`, `container-reading` | Overall and prose widths |
 | `spacing` | Quarter-rem spacing unit used by Tailwind utilities |
 
 Body text starts at 16px, with 14px navigation and secondary labels. The header and page content share one container. At narrow widths navigation uses two or three columns; at `sm` and wider it wraps horizontally. Home section links change from one column to two. Controls have a minimum 44px height.
+
+The first layout iteration uses a centered, rounded navigation group above a separate framed content surface, inspired by the primary reference. Active links use a filled pill. The frame has a compact identity bar and responsive content padding. On mobile, the navigation becomes a rounded grid so all six destinations remain visible. The light palette and surface treatment are provisional.
 
 ## Reusable components
 
