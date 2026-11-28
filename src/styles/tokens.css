@@ -1,0 +1,16 @@
+/* Provisional semantic tokens. Refine these as components are reviewed. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-soft: #f0f0f0;
+  --color-ink: #202020;
+  --color-muted: #595959;
+  --color-line: #dedede;
+  --color-focus: #2457d6;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --container-site: 64rem;
+  --container-reading: 42rem;
+  --spacing: 0.25rem;
+}
