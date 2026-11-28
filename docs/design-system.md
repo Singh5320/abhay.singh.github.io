@@ -39,4 +39,6 @@ Use native HTML semantics. `Card` is not automatically clickable; use a real lin
 
 ## Deferred decisions
 
+The Home introduction now uses `IntroductionPanel` with static `MessageBubble` surfaces and a portfolio directory sidebar. At widths below `lg`, the sidebar stacks below the introduction. These are labeled placeholders, without a chat input, simulated typing, personal claims, or a subscription form. This branch builds on `feat/rounded-navigation-layout`; review or merge that layout first.
+
 Brand identity, final fonts and palette, photography, personal copy, case-study structure, writing sources, theme switching, transitions, and the 3D helmet introduction remain outside this foundation. The existing home introduction placeholder can be replaced with an isolated introduction feature in a later review. No speculative 3D module or dependency is preinstalled.
