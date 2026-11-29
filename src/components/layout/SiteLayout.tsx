@@ -23,7 +23,7 @@ export function SiteLayout() {
     <div className="flex min-h-dvh flex-col">
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to content</a>
       <header>
-        <Container className="py-6 sm:py-8">
+        <Container className="pt-6 pb-8">
           <SiteNavigation />
         </Container>
       </header>
@@ -33,7 +33,7 @@ export function SiteLayout() {
             <Link to="/" className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight">Product Management Portfolio</Link>
             <span className="text-sm text-muted">In progress</span>
           </div>
-          <main id="main-content" ref={main} tabIndex={-1} className={pathname === '/' ? 'flex-1 py-4 focus:outline-none sm:py-8' : 'flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14'}>
+          <main id="main-content" ref={main} tabIndex={-1} className={pathname === '/' ? 'flex-1 focus:outline-none' : 'flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14'}>
             <Outlet />
           </main>
         </div>

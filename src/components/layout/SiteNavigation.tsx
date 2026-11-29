@@ -7,7 +7,7 @@ export function SiteNavigation() {
       <ul className="grid grid-cols-2 gap-1 min-[360px]:grid-cols-3 sm:flex sm:flex-wrap sm:justify-center">
         {navigation.map(({ path, label }) => (
           <li key={path}>
-            <NavLink to={path} end={path === '/'} className={({ isActive }) => `flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-ink text-surface shadow-sm' : 'text-muted hover:bg-soft hover:text-ink'}`}>
+            <NavLink to={path} end={path === '/'} className={({ isActive }) => `flex min-h-11 items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-soft text-ink shadow-sm' : 'text-muted hover:bg-soft hover:text-ink'}`}>
               {label}
             </NavLink>
           </li>
