@@ -8,6 +8,8 @@
   --color-muted: #595959;
   --color-line: #dedede;
   --color-focus: #2457d6;
+  --color-message: #0067d8;
+  --color-message-hover: #0055b3;
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;
   --radius-shell: 1.5rem;

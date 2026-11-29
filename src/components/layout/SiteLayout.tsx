@@ -28,12 +28,12 @@ export function SiteLayout() {
         </Container>
       </header>
       <Container className="flex flex-1 flex-col">
-        <div className="flex flex-1 flex-col overflow-hidden rounded-shell border border-line bg-surface shadow-shell">
-          <div className="flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line bg-soft/50 px-6 py-4 sm:px-10">
+        <div className={pathname === '/' ? 'flex flex-1 flex-col' : 'flex flex-1 flex-col overflow-hidden rounded-shell border border-line bg-surface shadow-shell'}>
+          <div className={pathname === '/' ? 'hidden' : 'flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line bg-soft/50 px-6 py-4 sm:px-10'}>
             <Link to="/" className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight">Product Management Portfolio</Link>
             <span className="text-sm text-muted">In progress</span>
           </div>
-          <main id="main-content" ref={main} tabIndex={-1} className="flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14">
+          <main id="main-content" ref={main} tabIndex={-1} className={pathname === '/' ? 'flex-1 py-4 focus:outline-none sm:py-8' : 'flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14'}>
             <Outlet />
           </main>
         </div>
