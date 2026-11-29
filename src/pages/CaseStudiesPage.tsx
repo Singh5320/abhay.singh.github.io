@@ -1,5 +1,2 @@
-import { PlaceholderPage } from '../components/layout/PlaceholderPage'
-
-export function CaseStudiesPage() {
-  return <PlaceholderPage title="Case Studies" description="Product management case studies will appear here." />
-}
+import { ProjectBrowser } from '../components/layout/DesktopPages'
+export function CaseStudiesPage() { return <ProjectBrowser kind="Case Studies" /> }

@@ -1,5 +1,3 @@
-import { PlaceholderPage } from '../components/layout/PlaceholderPage'
+import { NotesAbout } from '../components/layout/DesktopPages'
 
-export function AboutPage() {
-  return <PlaceholderPage title="About" description="Personal background and biography will appear here." />
-}
+export function AboutPage() { return <NotesAbout /> }

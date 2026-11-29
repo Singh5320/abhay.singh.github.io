@@ -1,10 +1,3 @@
-import { IntroductionPanel } from '../components/layout/IntroductionPanel'
+import { DesktopHome } from '../components/layout/DesktopPages'
 
-export function HomePage() {
-  return (
-    <>
-      <h1 className="sr-only">Home</h1>
-      <IntroductionPanel />
-    </>
-  )
-}
+export function HomePage() { return <DesktopHome /> }

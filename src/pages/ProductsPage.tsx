@@ -1,5 +1,2 @@
-import { PlaceholderPage } from '../components/layout/PlaceholderPage'
-
-export function ProductsPage() {
-  return <PlaceholderPage title="Products" description="Products and projects will appear here." />
-}
+import { ProjectBrowser } from '../components/layout/DesktopPages'
+export function ProductsPage() { return <ProjectBrowser kind="Products" /> }

@@ -1,5 +1,3 @@
-import { PlaceholderPage } from '../components/layout/PlaceholderPage'
+import { ExperienceBoard } from '../components/layout/DesktopPages'
 
-export function ExperiencePage() {
-  return <PlaceholderPage title="Experience" description="Professional experience will appear here." />
-}
+export function ExperiencePage() { return <ExperienceBoard /> }

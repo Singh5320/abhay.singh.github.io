@@ -1,5 +1,3 @@
-import { PlaceholderPage } from '../components/layout/PlaceholderPage'
+import { WritingInbox } from '../components/layout/DesktopPages'
 
-export function WritingPage() {
-  return <PlaceholderPage title="Writing" description="Articles and writing will appear here." />
-}
+export function WritingPage() { return <WritingInbox /> }

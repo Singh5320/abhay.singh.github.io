@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Outlet, useLocation } from 'react-router'
 import { navigation } from '../../config/navigation'
 import { Container } from '../ui/Container'
 import { SiteNavigation } from './SiteNavigation'
@@ -8,6 +8,7 @@ export function SiteLayout() {
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
+  const [light, setLight] = useState(false)
 
   useEffect(() => {
     const label = navigation.find((item) => item.path === pathname)?.label ?? 'Page not found'
@@ -20,20 +21,17 @@ export function SiteLayout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`portfolio-desktop flex min-h-dvh flex-col ${light ? 'light-theme' : ''}`}>
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to content</a>
-      <header>
-        <Container className="pt-6 pb-8">
+      <header className="desktop-topbar">
+        <button type="button" className="theme-switch" aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} onClick={()=>setLight(!light)}>{light ? '☾' : '☀'}</button>
+        <Container className="pt-6 pb-6">
           <SiteNavigation />
         </Container>
       </header>
       <Container className="flex flex-1 flex-col">
-        <div className={pathname === '/' ? 'flex flex-1 flex-col' : 'flex flex-1 flex-col overflow-hidden rounded-shell border border-line bg-surface shadow-shell'}>
-          <div className={pathname === '/' ? 'hidden' : 'flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line bg-soft/50 px-6 py-4 sm:px-10'}>
-            <Link to="/" className="inline-flex min-h-11 items-center text-base font-semibold tracking-tight">Product Management Portfolio</Link>
-            <span className="text-sm text-muted">In progress</span>
-          </div>
-          <main id="main-content" ref={main} tabIndex={-1} className={pathname === '/' ? 'flex-1 focus:outline-none' : 'flex-1 px-6 py-10 focus:outline-none sm:px-10 sm:py-14 lg:px-14'}>
+        <div className="flex flex-1 flex-col">
+          <main id="main-content" ref={main} tabIndex={-1} className="flex-1 focus:outline-none">
             <Outlet />
           </main>
         </div>
