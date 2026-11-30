@@ -7,6 +7,7 @@ import { ExperiencePage } from '../pages/ExperiencePage'
 import { WritingPage } from '../pages/WritingPage'
 import { AboutPage } from '../pages/AboutPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
+import { ProjectsPage, NewsletterPage } from '../pages/PortfolioSections'
 
 export function App() {
   return (
@@ -18,6 +19,8 @@ export function App() {
         <Route path="experience" element={<ExperiencePage />} />
         <Route path="writing" element={<WritingPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="newsletter" element={<NewsletterPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

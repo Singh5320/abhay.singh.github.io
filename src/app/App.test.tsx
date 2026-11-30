@@ -5,11 +5,12 @@ import { describe, expect, it } from 'vitest'
 import { App } from './App'
 
 describe('portfolio navigation', () => {
-  it('navigates through all six pages and maintains active links, titles, and focus', async () => {
+  it('shows the five main destinations and maintains active links, titles, and focus', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><App /></MemoryRouter>)
     const nav = within(screen.getByRole('navigation', { name: 'Main navigation' }))
-    for (const label of ['Case Studies', 'Products', 'Experience', 'Writing', 'About', 'Home']) {
+    expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'About', 'Writing', 'Projects', 'Newsletter'])
+    for (const label of ['About', 'Writing', 'Projects', 'Newsletter', 'Home']) {
       await user.click(nav.getByRole('link', { name: label }))
       expect(screen.getByRole('heading', { level: 1, name: label })).toBeVisible()
       expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page')

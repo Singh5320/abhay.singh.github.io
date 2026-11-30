@@ -5,4 +5,10 @@ export const navigation = [
   { path: '/experience', label: 'Experience' },
   { path: '/writing', label: 'Writing' },
   { path: '/about', label: 'About' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/newsletter', label: 'Newsletter' },
 ] as const
+
+export const mainNavigation = ['/', '/about', '/writing', '/projects', '/newsletter'].map(
+  path => navigation.find(item => item.path === path)!,
+)
