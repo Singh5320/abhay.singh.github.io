@@ -84,7 +84,7 @@
 .reference-grid .intro-tile { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
 .reference-grid .intro-tile h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; }
 .reference-grid .intro-tile h2 span { color: inherit; }
-.reference-grid .intro-tile p { margin-top: .55rem; color: var(--color-muted); }
+.reference-grid .intro-tile h2 + p { margin-top: .55rem; color: var(--color-muted); }
 
 @container (max-width: 198px) {
   .home-contact-portrait { width: clamp(1.375rem, 19cqw, 2.3rem); }
