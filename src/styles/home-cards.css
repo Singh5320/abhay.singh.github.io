@@ -113,3 +113,26 @@
   font-size: .9rem;
 }
 .reference-grid .intro-resume:hover { background-color: var(--color-soft); }
+
+.reference-grid .project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(.75rem, 3vw, 1.5rem);
+  align-items: center;
+}
+.project-feature-copy { border-radius: .5rem; }
+.project-feature-copy h2 { margin-top: .8rem; }
+.project-feature-copy:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
+.project-feature-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: .75rem;
+}
+.project-feature-portrait figcaption { margin-top: .35rem; font-size: .7rem; color: var(--color-muted); }
+.project-feature-portrait a { text-decoration: underline; }
+@media (max-width: 480px) {
+  .reference-grid .project-feature { grid-template-columns: minmax(0, 1fr); }
+}

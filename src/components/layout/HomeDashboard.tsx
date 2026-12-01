@@ -1,3 +1,4 @@
+import steveJobsScanline from '../../assets/steve-jobs-scanline-preview.png'
 import { MyInternetTile } from './MyInternetTile'
 import { linkedInPosts, parseLinkedInFeed } from '../../config/linkedInPosts'
 import { contact } from '../../config/homeCards'
@@ -139,7 +140,21 @@ export function HomeDashboard() {
     <MusicTile />
     <LocationTile />
     <ContactTile />
-    <Link to="/products" className="reference-tile project-feature"><span className="small-label">PRODUCTS &amp; EXPERIMENTS</span><span aria-hidden="true" className="project-art">◈</span><h2>A place for<br/>what’s next.</h2><p>Projects coming soon</p></Link>
+    <section className="reference-tile project-feature">
+      <Link to="/products" className="project-feature-copy">
+        <span className="small-label">PRODUCTS &amp; EXPERIMENTS</span>
+        <h2>A place for what’s next.</h2>
+        <p>Projects coming soon</p>
+      </Link>
+      <figure className="project-feature-portrait">
+        <img src={steveJobsScanline} width="1680" height="1260" loading="lazy" decoding="async"
+          alt="Warm monochrome scanline rendering of Steve Jobs presenting the original iPhone onstage" />
+        <figcaption>
+          Scanline adaptation of <a href="https://commons.wikimedia.org/wiki/File:Steve_Jobs_presents_iPhone_(cropped).jpg">Blake Patterson’s photo</a>
+          {' · '}<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+        </figcaption>
+      </figure>
+    </section>
     <BooksTile />
     <SearchTile />
     <TechnologyNewsTile />
