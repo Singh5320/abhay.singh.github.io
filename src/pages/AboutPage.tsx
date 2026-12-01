@@ -12,11 +12,11 @@ const notes = [
   {
     id: 'about-me', title: 'A little about me.', preview: 'Product, business, and the curiosity that connects them.',
     body: <>
-      <p><strong>Hey, I’m Abhay Singh. A future product builder, engineering student, and naturally curious human based out of dil waalo ki dilli (Delhi).</strong></p>
+      <p><strong>Hey, I’m Abhay Singh. A <span className="about-keyword">future product builder</span>, <span className="about-keyword">engineering student</span>, and naturally curious human based out of <span className="about-keyword">dil waalo ki dilli</span> (Delhi).</strong></p>
       <p>Engineered to build. Curious about business. Happiest when an idea becomes something real.</p>
       <p>I study engineering, but my curiosity rarely stays within the syllabus. I’m equally interested in why people buy things, how businesses grow, why products fail, and what makes an idea worth building in the first place.</p>
-      <p>That curiosity has taken me into product strategy, growth, founder’s office, partnerships, and event production. Different worlds, but usually the same obsession: <strong>figuring out what could work better.</strong></p>
-      <p>I’ve explored products across healthcare, skincare, and education. From understanding customer behaviour and managing product lifecycles to researching markets and figuring out where users get stuck, I enjoy connecting the dots between what people want and what businesses need.</p>
+      <p>That curiosity has taken me into <span className="about-keyword">product strategy, growth, founder’s office</span>, partnerships, and event production. Different worlds, but usually the same obsession: <strong>figuring out what could work better.</strong></p>
+      <p>I’ve explored products across healthcare, skincare, and education. From understanding <span className="about-keyword">customer behaviour</span> and managing <span className="about-keyword">product lifecycles</span> to researching markets and figuring out where users get stuck, I enjoy connecting the dots between what people want and what businesses need.</p>
       <p>My approach? Ask better questions, challenge assumptions, and build something that actually makes sense.</p>
     </>,
   },
@@ -24,21 +24,21 @@ const notes = [
     id: 'beyond-product', title: 'Beyond product.', preview: 'Sponsorships, partnerships, and building student events.',
     body: <>
       <p>Some of my biggest lessons came from places that had nothing to do with a traditional product role.</p>
-      <p>I’ve led sponsorship teams, negotiated brand partnerships, and helped bring large student events to life. Turns out, getting people to believe in an idea is just as important as having one.</p>
-      <p>I also started an event production and brand management venture because experiencing college life wasn't enough. I wanted to create a part of it.</p>
+      <p>I’ve led sponsorship teams, negotiated <span className="about-keyword">brand partnerships</span>, and helped bring large student events to life. Turns out, getting people to believe in an idea is just as important as having one.</p>
+      <p>I also started an <span className="about-keyword">event production and brand management</span> venture because experiencing college life wasn't enough. I wanted to create a part of it.</p>
     </>,
   },
   {
-    id: 'engineering', title: 'The engineer in me never really left.', preview: 'A payload drone, hands-on engineering, and community work.',
+    id: 'engineering', title: 'The engineer in me never really left.', preview: 'A <span className="about-keyword">payload drone</span>, hands-on engineering, and community work.',
     body: <>
       <p>I've worked on a payload drone, figuring out electronics, power distribution, and motor control with my team. There’s something satisfying about building things that have to work outside a presentation deck.</p>
-      <p>I've also contributed to community education initiatives, coordinated volunteers, and worked on outreach programs.</p>
+      <p>I've also contributed to <span className="about-keyword">community education</span> initiatives, coordinated volunteers, and worked on outreach programs.</p>
     </>,
   },
   {
     id: 'always-building', title: 'Still figuring things out. Always building.', preview: 'What I’m exploring and what I’d like to build next.',
     body: <>
-      <p>Right now, I’m exploring the intersection of product, business, technology, and human behaviour.</p>
+      <p>Right now, I’m exploring the intersection of product, business, technology, and <span className="about-keyword">human behaviour</span>.</p>
       <div>
         <p className="mb-3">Right now I’m into:</p>
         <ul className="flex flex-wrap gap-2" aria-label="Current interests">
