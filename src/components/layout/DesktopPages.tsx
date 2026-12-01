@@ -1,3 +1,4 @@
+import { SteveJobsScanline } from '../ui/SteveJobsScanline'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { AppWindow } from '../ui/AppWindow'
@@ -53,9 +54,16 @@ export function ProjectBrowser({kind}: {kind:'Case Studies'|'Products'}) {
   const [view,setView]=useState<'grid'|'list'>('grid')
   const [filter,setFilter]=useState('All')
   const categories=kind==='Products'?['All','Products','Experiments']:['All','Research','Strategy','Outcomes']
+  const showScanline = kind === 'Products' && filter !== 'Products'
   return <><h1 className="sr-only">{kind}</h1><AppWindow title={kind} className="full-window" toolbar={<div className="view-switch"><button type="button" aria-label="Grid view" aria-pressed={view==='grid'} onClick={()=>setView('grid')}>▦</button><button type="button" aria-label="List view" aria-pressed={view==='list'} onClick={()=>setView('list')}>☰</button></div>}>
-    <div className="browser-layout"><aside className="app-sidebar"><span className="small-label">FAVOURITES</span>{categories.map(category=><button type="button" key={category} aria-pressed={filter===category} className={filter===category?'selected-row':'sidebar-button'} onClick={()=>setFilter(category)}>▱ &nbsp; {category}</button>)}<span className="sidebar-bottom">0 items</span></aside>
-    <div className="browser-content"><div className="browser-path">Portfolio / {kind} / {filter}</div><div className={`finder-empty ${view}`}><span className="folder-icon" aria-hidden="true" /><div><h2>{filter==='All'?kind:filter}</h2><p>No {kind.toLowerCase()} added yet.</p><span className="text-muted">Content coming soon.</span></div></div></div></div>
+    <div className="browser-layout"><aside className="app-sidebar"><span className="small-label">FAVOURITES</span>{categories.map(category=><button type="button" key={category} aria-pressed={filter===category} className={filter===category?'selected-row':'sidebar-button'} onClick={()=>setFilter(category)}>▱ &nbsp; {category}</button>)}<span className="sidebar-bottom">{showScanline ? "1 item" : "0 items"}</span></aside>
+    <div className="browser-content"><div className="browser-path">Portfolio / {kind} / {filter}</div>{showScanline ? (
+      <section className={view === 'grid' ? 'mx-auto max-w-3xl p-5 sm:p-8' : 'max-w-lg p-5 sm:p-8'}>
+        <h2 className="mb-4 text-xl font-semibold">{filter === 'All' ? kind : filter}</h2>
+        <h3 className="mb-3 font-medium">Steve Jobs scanline experiment</h3>
+        <SteveJobsScanline />
+      </section>
+    ) : <div className={`finder-empty ${view}`}><span className="folder-icon" aria-hidden="true" /><div><h2>{filter==='All'?kind:filter}</h2><p>No {kind.toLowerCase()} added yet.</p><span className="text-muted">Content coming soon.</span></div></div>}</div></div>
   </AppWindow></>
 }
 

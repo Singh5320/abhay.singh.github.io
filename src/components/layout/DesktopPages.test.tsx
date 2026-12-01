@@ -15,13 +15,15 @@ it('opens a deep-linked About note and navigates between shareable notes', async
   expect(screen.getByRole('link',{name:'Let’s talk.'})).toHaveAttribute('href','https://www.linkedin.com/in/abhay-singh-b48317224/')
 })
 
-it('changes project categories and view without inventing entries', async () => {
+it('shows the scanline experiment in the appropriate category and view', async () => {
   const user=userEvent.setup()
   render(<MemoryRouter initialEntries={['/products']}><App /></MemoryRouter>)
   await user.click(screen.getByRole('button',{name:/Experiments/}))
   expect(screen.getByRole('heading',{name:'Experiments'})).toBeVisible()
   await user.click(screen.getByRole('button',{name:'List view'}))
   expect(screen.getByRole('button',{name:'List view'})).toHaveAttribute('aria-pressed','true')
+  expect(screen.getByRole('img', { name: /Steve Jobs rendered/ })).toBeVisible()
+  await user.click(screen.getByRole('button', { name: /Products/ }))
   expect(screen.getByText('No products added yet.')).toBeVisible()
 })
 
