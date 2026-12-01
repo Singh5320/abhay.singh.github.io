@@ -8,7 +8,6 @@ export function PhotosTile({ photos = galleryPhotos }: { photos?: typeof gallery
   const [previous, setPrevious] = useState<number | null>(null)
   const [hover, setHover] = useState(false)
   const [focus, setFocus] = useState(false)
-  const [paused, setPaused] = useState(false)
   const [details, setDetails] = useState(false)
   const [reduce, setReduce] = useState(() => window.matchMedia?.(motionQuery)?.matches ?? false)
   const info = useRef<HTMLButtonElement>(null)
@@ -24,13 +23,13 @@ export function PhotosTile({ photos = galleryPhotos }: { photos?: typeof gallery
   }, [])
 
   useEffect(() => {
-    if (!multiple || hover || focus || paused || details || reduce) return
+    if (!multiple || hover || focus || details || reduce) return
     const timer = window.setTimeout(() => {
       setPrevious(index)
       setIndex((index + 1) % photos.length)
     }, 6500)
     return () => window.clearTimeout(timer)
-  }, [multiple, hover, focus, paused, details, reduce, index, photos.length])
+  }, [multiple, hover, focus, details, reduce, index, photos.length])
 
   if (!photo) return null
 
@@ -58,31 +57,11 @@ export function PhotosTile({ photos = galleryPhotos }: { photos?: typeof gallery
           src={photo.src} alt={photo.alt} style={{ objectPosition: photo.focalPoint }}
           fetchPriority={index === 0 && previous === null ? 'high' : 'auto'} decoding="async" onLoad={event => event.currentTarget.classList.add('home-photo-loaded')} />
       </button>
-      <div className="home-photo-dots home-photo-glass" role="img" aria-label={`Photo ${index + 1} of ${photos.length}`}>
-        {photos.map((entry, position) => <span key={entry.src} data-current={index === position} />)}
-      </div>
-      <span className="home-photo-mark" aria-hidden="true">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="5" width="18" height="15" rx="4" fill="#8362ea" />
-          <circle cx="15.5" cy="9.5" r="2" fill="#ffd36c" />
-          <path d="m5 17 4-5 3 3 2-2 5 4v1H5z" fill="#65e5ca" />
-          <path d="M8 3h9" stroke="#fb78a5" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </span>
-      {multiple && !reduce && (
-        <button type="button" className="home-photo-pause home-photo-glass" onClick={() => setPaused(value => !value)}
-          aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'}>
-          <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
-        </button>
-      )}
       <div className="home-photo-footer">
-        <span id={`${detailsId}-location`} className="home-photo-location home-photo-glass" title={photo.location}>
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-          <span>{photo.location}</span>
-        </span>
-        <button ref={info} type="button" className="home-photo-info home-photo-glass"
-          aria-label={details ? 'Hide photo details' : 'Show photo details'} aria-expanded={details}
-          aria-controls={detailsId} onClick={() => setDetails(value => !value)}>ⓘ</button>
+        <button ref={info} id={`${detailsId}-location`} type="button" className="home-photo-location home-photo-glass"
+          aria-expanded={details} aria-controls={detailsId} onClick={() => setDetails(value => !value)}>
+          <span aria-hidden="true">&#128205;</span><span>{photo.location}</span>
+        </button>
       </div>
       <div className="home-photo-details home-photo-glass" id={detailsId} hidden={!details}>
         <strong>{photo.location}</strong>

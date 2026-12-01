@@ -12,6 +12,7 @@ import { LocationTile } from './LocationTile'
 import { DashboardGrid } from './DashboardGrid'
 import { PhotoBooth } from './PhotoBooth'
 import { PhotosTile } from './PhotosTile'
+import { TechnologyNewsTile } from './TechnologyNewsTile'
 import { ContactTile } from './ContactTile'
 import '../../styles/home-cards.css'
 import { BooksTile } from '../../pages/BooksPage'
@@ -132,5 +133,6 @@ export function HomeDashboard() {
     <Link to="/products" className="reference-tile project-feature"><span className="small-label">PRODUCTS &amp; EXPERIMENTS</span><span aria-hidden="true" className="project-art">◈</span><h2>A place for<br/>what’s next.</h2><p>Projects coming soon</p></Link>
     <BooksTile />
     <SearchTile />
+    <TechnologyNewsTile />
   </DashboardGrid></>
 }

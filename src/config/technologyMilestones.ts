@@ -1,0 +1,8 @@
+export const technologyMilestones = [
+  { year: 2022, topic: 'Artificial intelligence', title: 'ChatGPT opens to the public', summary: 'A research preview lets anyone try a conversational AI assistant.', source: 'OpenAI', url: 'https://openai.com/index/chatgpt/' },
+  { year: 2007, topic: 'Mobile computing', title: 'Apple introduces the iPhone', summary: 'A multi-touch phone brings web browsing, music and calls together in one handheld device.', source: 'Apple', url: 'https://www.apple.com/uk/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/' },
+  { year: 2003, topic: 'Genomics', title: 'The Human Genome Project is completed', summary: 'An international collaboration delivers a reference sequence that makes it easier to study human genes.', source: 'NHGRI', url: 'https://www.genome.gov/human-genome-project/timeline' },
+  { year: 1989, topic: 'The internet', title: 'Tim Berners-Lee proposes the World Wide Web', summary: 'A proposal at CERN lays the groundwork for sharing and linking documents across computers.', source: 'CERN', url: 'https://home.cern/science/computing/the-birth-of-the-web/short-history-web/' },
+  { year: 1971, topic: 'Semiconductors', title: 'Intel releases the 4004 microprocessor', summary: 'A programmable chip puts the functions of a central processor onto a single piece of silicon.', source: 'Intel', url: 'https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html' },
+  { year: 1969, topic: 'Spaceflight', title: 'Apollo 11 lands on the Moon', summary: 'Neil Armstrong and Buzz Aldrin become the first people to walk on the lunar surface.', source: 'NASA', url: 'https://www.nasa.gov/mission/apollo-11/' },
+]

@@ -1,7 +1,7 @@
 import { Children, Fragment, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from 'react'
 
 const storageKey = 'portfolio-tile-order-v1'
-const labels = ['Introduction', 'Portrait', 'Office Hours', 'My Internet', 'Inbox', 'Experience', 'Photo Booth', 'Photos', 'Music', 'Location', 'Contact', 'Projects', 'Books', 'Search']
+const labels = ['Introduction', 'Portrait', 'Office Hours', 'My Internet', 'Inbox', 'Experience', 'Photo Booth', 'Photos', 'Music', 'Location', 'Contact', 'Projects', 'Books', 'Search', 'Technology Milestones']
 
 export function DashboardGrid({ children }: { children: ReactNode }) {
   const tiles = Children.toArray(children)
@@ -9,7 +9,9 @@ export function DashboardGrid({ children }: { children: ReactNode }) {
   const [order, setOrder] = useState<number[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-      if (Array.isArray(saved) && saved.length === defaults.length && defaults.every(index => saved.includes(index))) return saved
+      if (Array.isArray(saved) && new Set(saved).size === saved.length && saved.every(index => defaults.includes(index))) {
+        return [...saved, ...defaults.filter(index => !saved.includes(index))]
+      }
     } catch { /* Storage is optional. */ }
     return defaults
   })
