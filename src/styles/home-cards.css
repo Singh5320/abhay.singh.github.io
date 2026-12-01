@@ -77,9 +77,12 @@
 .technology-news-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .technology-news-bar h2 { display: flex; align-items: center; gap: .5rem; font-weight: 700; line-height: 1.2; }
 .technology-news-bar h2 span { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: .55rem; background: #c62145; color: white; }
-.technology-news-controls { display: flex; gap: .25rem; }
-.technology-news-controls button { width: 44px; height: 44px; border-radius: 50%; background: var(--color-soft); font-size: 1.35rem; }
-.technology-news-controls button:hover { box-shadow: inset 0 0 0 1px var(--color-muted); }
-.technology-news-meta, .technology-news-summary { color: var(--color-muted); font-size: .85rem; }
-.technology-news h3 { margin-block: .3rem; font-weight: 720; font-size: clamp(1.35rem, 4vw, 2rem); line-height: 1.12; letter-spacing: -.035em; }
-.technology-news-bar a { text-decoration: underline; text-underline-offset: .2em; }
+.technology-news-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem;
+}
+.technology-news-list a { display: block; height: 100%; padding: .6rem; border-radius: .65rem; background: var(--color-conversation); }
+.technology-news-list a:hover { box-shadow: inset 0 0 0 1px var(--color-muted); }
+.technology-news-meta { color: var(--color-muted); font-size: .75rem; }
+.technology-news h3 { margin-block: .15rem; font-weight: 700; line-height: 1.25; }

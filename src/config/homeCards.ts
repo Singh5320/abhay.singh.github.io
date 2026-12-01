@@ -43,13 +43,13 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   {
     src: connaughtPlace,
     alt: 'Photograph of Connaught Place in Delhi',
-    location: 'Connaught Place, Delhi, India',
+    location: 'India',
     focalPoint: '50% 50%',
   },
   {
     src: reine,
     alt: "Fishing village beside a fjord and steep peaks in Reine",
-    location: "Reine, Lofoten Islands, Norway",
+    location: "Norway",
     focalPoint: "67% 50%",
     date: "2005-07",
     credit: {
@@ -62,7 +62,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   {
     src: milford,
     alt: "Steep mountains framing the water at Milford Sound",
-    location: "Milford Sound, New Zealand",
+    location: "New Zealand",
     focalPoint: "53% 50%",
     credit: {
       author: "Benjamin Ashton",
@@ -74,7 +74,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   {
     src: grindelwald,
     alt: "Swiss chalets and green meadows beneath the mountains",
-    location: "Grindelwald, Switzerland",
+    location: "Switzerland",
     focalPoint: "50% 53%",
     credit: {
       author: "Sophia DeWald",
@@ -86,7 +86,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   {
     src: chhath,
     alt: "Worshippers gathered for morning Chhath Puja prayers in Patna",
-    location: "Chhath Puja, Patna, Bihar",
+    location: "India",
     focalPoint: "54% 52%",
     date: "2022-10-31",
     credit: {
@@ -99,7 +99,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   {
     src: bengalTiger,
     alt: "A Bengal tiger amid dry leaves in Ranthambore National Park",
-    location: "Ranthambore National Park, India",
+    location: "India",
     focalPoint: "42% 50%",
     date: "2023-03-18",
     credit: {
