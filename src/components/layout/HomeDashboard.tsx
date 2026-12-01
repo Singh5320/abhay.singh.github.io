@@ -10,7 +10,6 @@ import { experience } from '../../config/experience'
 import { ExperienceTimeline } from './ExperienceTimeline'
 import { MusicTile } from './MusicTile'
 import { LocationTile } from './LocationTile'
-import { DashboardGrid } from './DashboardGrid'
 import { PhotoBooth } from './PhotoBooth'
 import { PhotosTile } from './PhotosTile'
 import { TechnologyNewsTile } from './TechnologyNewsTile'
@@ -45,7 +44,7 @@ export function HomeDashboard() {
 
   const linkedin = contact.linkedin
   const activity = linkedin ? new URL('recent-activity/all/', linkedin).href : undefined
-  return <><h1 className="sr-only">Home</h1><DashboardGrid>
+  return <><h1 className="sr-only">Home</h1><div className="reference-grid dashboard-motion">
     <section className="reference-tile intro-tile">
       <h2>Hi, <span lang="hi">नमस्ते</span></h2>
       <p>Myself Abhay Singh, a product builder.</p>
@@ -146,5 +145,5 @@ export function HomeDashboard() {
     <BooksTile />
     <SearchTile />
     <TechnologyNewsTile />
-  </DashboardGrid></>
+  </div></>
 }

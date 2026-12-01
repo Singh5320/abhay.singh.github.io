@@ -51,7 +51,7 @@ export function SiteLayout() {
         </div>
       </Container>
       <footer>
-        <Container className="py-6 text-center text-sm leading-relaxed text-muted">Portfolio in progress. Content coming soon.</Container>
+        <Container className="py-6 text-center text-sm leading-relaxed text-muted">Eshan</Container>
       </footer>
       </SearchProvider>
     </div>

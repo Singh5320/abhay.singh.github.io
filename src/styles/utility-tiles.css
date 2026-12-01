@@ -93,8 +93,7 @@
 .office-footer { color: var(--color-muted); font-size: .72rem; }
 @media (max-width: 480px) {
   .portfolio-search-dialog { inset: .65rem 0 auto; max-height: calc(100dvh - 1.3rem); }
-  .reference-grid .portfolio-search-tile,
-  .dashboard-drag-slot:has(.portfolio-search-tile) { grid-column: span 2; }
+  .reference-grid .portfolio-search-tile { grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-keycaps kbd, .office-expand, .office-availability button { transition: none; }

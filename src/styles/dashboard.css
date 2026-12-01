@@ -28,16 +28,7 @@
 @media(max-width:400px) { .reference-grid .home-inbox { grid-template-columns:minmax(0,1fr); } .home-inbox .reference-mail-sidebar { display:none; } }
 .dashboard-motion > .reference-tile { transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms ease; }
 .dashboard-motion > a.reference-tile:hover { transform:translateY(-3px); box-shadow:0 12px 28px #0003; }
-.dashboard-drag-slot { min-width:0; cursor:grab; border-radius:18px; outline:1px dashed var(--color-muted); }
-.dashboard-drag-slot:active { cursor:grabbing; }
-.dashboard-drag-slot:has(.intro-tile,.switcher-tile,.newsletter-tile,.freeform-tile,.music-tile,.project-feature,.col-span-2) { grid-column:span 2; }
-.dashboard-drag-slot:has(.intro-tile,.music-tile) { grid-row:span 2; }
-.dashboard-drag-slot > div, .dashboard-drag-slot .reference-tile { height:100%; }
-@media(max-width:1023px) { .dashboard-drag-slot:has(.intro-tile,.music-tile) { grid-row:auto; } }
-@media(max-width:480px) { .dashboard-drag-slot:has(.search-tile) { grid-column:span 2; } }
 @media(prefers-reduced-motion:reduce) { .dashboard-motion > .reference-tile { transition:none; } .dashboard-motion > a.reference-tile:hover { transform:none; } }
-.dashboard-drag-slot:has(.live-location-tile) { grid-column:span 2; }
-@media(min-width:1280px) { .dashboard-drag-slot:has(.live-location-tile) { grid-column:span 1; } }
 .location-canvas {
   position:relative;
   min-height:145px;
