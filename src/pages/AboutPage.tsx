@@ -12,43 +12,43 @@ const notes = [
   {
     id: 'about-me', title: 'A little about me.', preview: 'Product, business, and the curiosity that connects them.',
     body: <>
-      <p><strong>Hey, I’m Abhay Singh. A <span className="about-keyword">future product builder</span>, <span className="about-keyword">engineering student</span>, and naturally curious human based out of <span className="about-keyword">dil waalo ki dilli</span> (Delhi).</strong></p>
-      <p>Engineered to build. Curious about business. Happiest when an idea becomes something real.</p>
-      <p>I study engineering, but my curiosity rarely stays within the syllabus. I’m equally interested in why people buy things, how businesses grow, why products fail, and what makes an idea worth building in the first place.</p>
-      <p>That curiosity has taken me into <span className="about-keyword">product strategy, growth, founder’s office</span>, partnerships, and event production. Different worlds, but usually the same obsession: <strong>figuring out what could work better.</strong></p>
-      <p>I’ve explored products across healthcare, skincare, and education. From understanding <span className="about-keyword">customer behaviour</span> and managing <span className="about-keyword">product lifecycles</span> to researching markets and figuring out where users get stuck, I enjoy connecting the dots between what people want and what businesses need.</p>
-      <p>My approach? Ask better questions, challenge assumptions, and build something that actually makes sense.</p>
+      <p><strong><span className="about-keyword">Hey, I’m Abhay Singh</span>. A <span className="about-keyword">future product builder</span>, <span className="about-keyword">engineering student</span>, and naturally curious human based out of <span className="about-keyword">dil waalo ki dilli</span> (Delhi).</strong></p>
+      <p><span className="about-keyword">Engineered to build</span>. <span className="about-keyword">Curious about business</span>. Happiest when an idea becomes something real.</p>
+      <p>I study engineering, but my curiosity rarely stays within the syllabus. I’m equally interested in <span className="about-keyword">why people buy things</span>, <span className="about-keyword">how businesses grow</span>, <span className="about-keyword">why products fail</span>, and what makes an idea worth building in the first place.</p>
+      <p>That curiosity has taken me into <span className="about-keyword">product strategy, growth, founder’s office</span>, <span className="about-keyword">partnerships, and event production</span>. Different worlds, but usually the same obsession: <strong className="about-keyword">figuring out what could work better.</strong></p>
+      <p>I’ve explored products across <span className="about-keyword">healthcare, skincare, and education</span>. From understanding <span className="about-keyword">customer behaviour</span> and managing <span className="about-keyword">product lifecycles</span> to <span className="about-keyword">researching markets</span> and figuring out <span className="about-keyword">where users get stuck</span>, I enjoy connecting the dots between what people want and what businesses need.</p>
+      <p>My approach? <span className="about-keyword">Ask better questions</span>, <span className="about-keyword">challenge assumptions</span>, and build something that actually makes sense.</p>
     </>,
   },
   {
     id: 'beyond-product', title: 'Beyond product.', preview: 'Sponsorships, partnerships, and building student events.',
     body: <>
       <p>Some of my biggest lessons came from places that had nothing to do with a traditional product role.</p>
-      <p>I’ve led sponsorship teams, negotiated <span className="about-keyword">brand partnerships</span>, and helped bring large student events to life. Turns out, getting people to believe in an idea is just as important as having one.</p>
+      <p>I’ve led <span className="about-keyword">sponsorship teams</span>, negotiated <span className="about-keyword">brand partnerships</span>, and helped bring <span className="about-keyword">large student events</span> to life. Turns out, getting people to believe in an idea is just as important as having one.</p>
       <p>I also started an <span className="about-keyword">event production and brand management</span> venture because experiencing college life wasn't enough. I wanted to create a part of it.</p>
     </>,
   },
   {
-    id: 'engineering', title: 'The engineer in me never really left.', preview: 'A <span className="about-keyword">payload drone</span>, hands-on engineering, and community work.',
+    id: 'engineering', title: 'The engineer in me never really left.', preview: 'A payload drone, hands-on engineering, and community work.',
     body: <>
-      <p>I've worked on a payload drone, figuring out electronics, power distribution, and motor control with my team. There’s something satisfying about building things that have to work outside a presentation deck.</p>
-      <p>I've also contributed to <span className="about-keyword">community education</span> initiatives, coordinated volunteers, and worked on outreach programs.</p>
+      <p>I've worked on a <span className="about-keyword">payload drone</span>, figuring out <span className="about-keyword">electronics, power distribution, and motor control</span> with my team. There’s something satisfying about building things that have to work outside a presentation deck.</p>
+      <p>I've also contributed to <span className="about-keyword">community education</span> initiatives, <span className="about-keyword">coordinated volunteers</span>, and worked on <span className="about-keyword">outreach programs</span>.</p>
     </>,
   },
   {
     id: 'always-building', title: 'Still figuring things out. Always building.', preview: 'What I’m exploring and what I’d like to build next.',
     body: <>
-      <p>Right now, I’m exploring the intersection of product, business, technology, and <span className="about-keyword">human behaviour</span>.</p>
+      <p>Right now, I’m exploring the intersection of <span className="about-keyword">product, business, technology</span>, and <span className="about-keyword">human behaviour</span>.</p>
       <div>
         <p className="mb-3">Right now I’m into:</p>
         <ul className="flex flex-wrap gap-2" aria-label="Current interests">
-          <li className="rounded-control bg-[#243b55] px-3 py-1.5 text-sm font-medium text-[#d8ebff]">product strategy &amp; positioning</li>
-          <li className="rounded-control bg-[#513754] px-3 py-1.5 text-sm font-medium text-[#f8e0fa]">customer research &amp; idea validation</li>
-          <li className="rounded-control bg-[#294a36] px-3 py-1.5 text-sm font-medium text-[#d9f8df]">market research &amp; competitive analysis</li>
-          <li className="rounded-control bg-[#56461d] px-3 py-1.5 text-sm font-medium text-[#ffedb9]">growth &amp; partnerships</li>
+          <li className="about-keyword rounded-control border border-line px-3 py-1.5 text-sm">product strategy &amp; positioning</li>
+          <li className="about-keyword rounded-control border border-line px-3 py-1.5 text-sm">customer research &amp; idea validation</li>
+          <li className="about-keyword rounded-control border border-line px-3 py-1.5 text-sm">market research &amp; competitive analysis</li>
+          <li className="about-keyword rounded-control border border-line px-3 py-1.5 text-sm">growth &amp; partnerships</li>
         </ul>
       </div>
-      <p>I don’t have everything figured out, and that’s part of the fun. I like working with curious people, taking on unfamiliar problems, and turning random ideas into something tangible.</p>
+      <p>I don’t have everything figured out, and that’s part of the fun. I like working with <span className="about-keyword">curious people</span>, taking on <span className="about-keyword">unfamiliar problems</span>, and turning random ideas into something tangible.</p>
     </>,
   },
   {
@@ -56,7 +56,7 @@ const notes = [
     body: <ul className="grid gap-4 sm:grid-cols-2">
       {skills.map(skill => <li key={skill} className="flex items-center gap-3">
         <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--notes-selected)] font-semibold text-[var(--notes-selected-ink)]">✓</span>
-        <span>{skill}</span>
+        <span className="about-keyword">{skill}</span>
       </li>)}
     </ul>,
   },
