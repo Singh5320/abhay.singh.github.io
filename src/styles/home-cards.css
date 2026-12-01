@@ -115,14 +115,20 @@
 .reference-grid .intro-resume:hover { background-color: var(--color-soft); }
 
 .reference-grid .project-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(.75rem, 3vw, 1.5rem);
-  align-items: center;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  align-self: start;
+  background: #09080a;
+  perspective: 900px;
 }
-.project-feature-copy { border-radius: .5rem; }
-.project-feature-copy h2 { margin-top: .8rem; }
-.project-feature-copy:hover h2 { text-decoration: underline; text-underline-offset: .15em; }
-@media (max-width: 480px) {
-  .reference-grid .project-feature { grid-template-columns: minmax(0, 1fr); }
+.project-feature figure { margin: 0; }
+.project-feature img { border-radius: inherit; }
+.project-feature:focus-visible { outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .project-feature figure { transition: transform 240ms ease; }
+  .project-feature:is(:hover, :focus-visible) figure {
+    transform: rotateX(4deg) rotateY(-5deg) scale(.95);
+  }
 }
