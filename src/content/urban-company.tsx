@@ -1,4 +1,4 @@
-import cover from '../assets/urban-company-cover.jpg'
+import cover from '../assets/writing-urban-company.jpg'
 import workflow from '../assets/service-confidence-workflow.jpg'
 import type { WritingPost } from '../config/writing'
 
@@ -11,11 +11,7 @@ export const urbanCompany = {
   subtitle: "An independent product strategy analysis | Marketplace Growth, Customer Trust & Retention",
   excerpt: 'What if Urban Company could grow repeat bookings by preventing service failures and making recovery easier when they happen?',
   readingTime: '9 min read',
-  cover: {
-    src: cover,
-    alt: 'Illustrative image of a technician inspecting a wall-mounted air conditioner',
-    caption: 'AI-generated editorial illustration of an AC service visit.',
-  },
+  cover: { src: cover, alt: 'A cleaner wipes a glass table with a cloth and spray bottle', caption: 'Photo by RDNE Stock project on Pexels.', sourceUrl: 'https://www.pexels.com/photo/a-person-cleaning-a-glass-center-table-5591907/' },
   body: (
     <>
       <h2>{"The growth problem hiding behind a completed booking"}</h2>

@@ -1,4 +1,4 @@
-import cover from '../assets/klaviyo-cover.jpg'
+import cover from '../assets/writing-klaviyo.jpg'
 import recovery from '../assets/klaviyo-recovery.jpg'
 import measurement from '../assets/klaviyo-measurement.jpg'
 import attention from '../assets/klaviyo-attention.jpg'
@@ -13,7 +13,7 @@ export const klaviyo = {
   subtitle: "An independent product strategy analysis | E-commerce, Growth, Experimentation & Unit Economics",
   excerpt: 'A product strategy analysis of when abandoned-cart messages create incremental profit and when silence may be the better choice.',
   readingTime: '11 min read',
-  cover: { src: cover, alt: 'Editorial illustration about abandoned-cart automation', caption: 'Cover image via Grab Digital.' },
+  cover: { src: cover, alt: 'An empty miniature shopping cart with a yellow handle', caption: 'Photo by Sora Shimazaki on Pexels.', sourceUrl: 'https://www.pexels.com/photo/close-up-of-a-miniature-shopping-cart-5926226/' },
   body: (
     <>
       <h2>{"The abandoned cart paradox"}</h2>

@@ -1,3 +1,4 @@
+import cover from '../assets/writing-bigcommerce.jpg'
 import type { WritingPost } from '../config/writing'
 
 export const bigcommerce = {
@@ -9,6 +10,7 @@ export const bigcommerce = {
   subtitle: "BigCommerce Shopping Agent | AI Product Strategy, Conversational Commerce & Customer Trust",
   excerpt: 'How an AI shopping assistant could help customers make better decisions while improving merchant economics.',
   readingTime: "9 min read",
+  cover: { src: cover, alt: 'A shopper browsing footwear on a laptop with a card in hand', caption: 'Photo by Julio Carballo on Pexels.', sourceUrl: 'https://www.pexels.com/photo/a-woman-shopping-for-footwear-online-4155910/' },
   body: (
     <>
       <p>{"Original LinkedIn draft: November 26, 2026"}</p>

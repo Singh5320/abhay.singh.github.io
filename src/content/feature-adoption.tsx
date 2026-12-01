@@ -1,3 +1,4 @@
+import cover from '../assets/writing-feature-adoption.jpg'
 import type { WritingPost } from '../config/writing'
 
 export const featureAdoption = {
@@ -9,6 +10,7 @@ export const featureAdoption = {
   subtitle: "Why feature adoption is not the same as product value.",
   excerpt: 'How to measure what a feature changes for customers and the business, from task success to incremental profit.',
   readingTime: '7 min read',
+  cover: { src: cover, alt: 'A laptop displaying a data analytics graph', caption: 'Photo by ThisIsEngineering on Pexels.', sourceUrl: 'https://www.pexels.com/photo/graph-on-laptop-screen-3861957/' },
   body: (
     <>
       <p><strong>{"Original content created:"}</strong>{" November 29, 2026"}</p>

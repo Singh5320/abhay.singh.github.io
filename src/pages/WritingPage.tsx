@@ -184,7 +184,9 @@ export function WritingArticlePage() {
       {post.cover && (
         <figure>
           <img className="writing-cover" src={post.cover.src} alt={post.cover.alt} />
-          {post.cover.caption && <figcaption>{post.cover.caption}</figcaption>}
+          {post.cover.caption && (
+            <figcaption>{post.cover.sourceUrl ? <a className="underline" href={post.cover.sourceUrl}>{post.cover.caption}</a> : post.cover.caption}</figcaption>
+          )}
         </figure>
       )}
       <div className="writing-prose">{post.body}</div>

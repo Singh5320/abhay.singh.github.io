@@ -1,3 +1,4 @@
+import cover from '../assets/writing-delhivery.jpg'
 import type { WritingPost } from '../config/writing'
 
 export const delhivery = {
@@ -9,6 +10,7 @@ export const delhivery = {
   subtitle: "An independent product strategy analysis | Logistics, Operational Efficiency & Unit Economics",
   excerpt: 'How fewer failed delivery attempts could improve customer experience and lower the cost of fulfilment.',
   readingTime: '7 min read',
+  cover: { src: cover, alt: 'Cardboard parcels loaded into a delivery van at a warehouse', caption: 'Photo by Wojciech Kotlicki on Pexels.', sourceUrl: 'https://www.pexels.com/photo/boxes-in-delivery-truck-in-warehouse-21838827/' },
   body: (
     <>
       <p><strong>{"Original content created:"}</strong>{" November 28, 2026"}</p>

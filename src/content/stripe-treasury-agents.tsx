@@ -1,3 +1,4 @@
+import cover from '../assets/writing-stripe-treasury-agents.jpg'
 import type { WritingPost } from '../config/writing'
 
 export const stripeTreasuryAgents = {
@@ -9,6 +10,7 @@ export const stripeTreasuryAgents = {
   subtitle: "The next challenge in agentic commerce isn't making AI smarter. It's making financial autonomy safe, accountable, and economically useful.",
   excerpt: 'How businesses could delegate limited financial authority to AI agents while retaining oversight and accountability.',
   readingTime: '8 min read',
+  cover: { src: cover, alt: 'A smartphone held over a payment terminal', caption: 'Photo by Pavel Danilyuk on Pexels.', sourceUrl: 'https://www.pexels.com/photo/a-person-tapping-the-phone-on-a-payment-terminal-6612717/' },
   body: (
     <>
       <p><strong>Original LinkedIn publication date:</strong> Unverified</p>

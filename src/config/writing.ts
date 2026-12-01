@@ -14,7 +14,7 @@ export type WritingPost = {
   excerpt: string
   readingTime: string
   subtitle?: string
-  cover?: { src: string; alt: string; caption?: string }
+  cover?: { src: string; alt: string; caption?: string; sourceUrl?: string }
 } & (
   | { slug: string; body: ReactNode; url?: never }
   | { url: string; slug?: never; body?: never }
