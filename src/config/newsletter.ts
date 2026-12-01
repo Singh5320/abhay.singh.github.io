@@ -18,7 +18,6 @@ export type NewsletterConfig = {
   author: string
   portrait: string
   intro: readonly string[]
-  issueDescription: string
   cadence?: string
   readers?: string
   price?: string
@@ -37,6 +36,5 @@ export const newsletter: NewsletterConfig = {
     'I write about product, business, and what I learn from building things.',
     'Expect notes on customer behaviour, ideas worth testing, and experiments I’m working through.',
   ],
-  issueDescription: 'Expect notes on customer behaviour, ideas worth testing, and experiments I’m working through.',
   issues: [],
 }

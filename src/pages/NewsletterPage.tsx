@@ -4,18 +4,16 @@ import { MessageBubble } from '../components/ui/MessageBubble'
 import { newsletter, type NewsletterConfig, type NewsletterIssue } from '../config/newsletter'
 import '../styles/newsletter.css'
 
-const replies = ['What’s in an issue?', 'How often?', 'Show me past issues'] as const
-type Question = typeof replies[number]
 const formatDate = (date: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
 const typingStep = 13
 
-function TypedText({ text, instant = false }: { text: string; instant?: boolean }) {
+function TypedText({ text }: { text: string }) {
   const [length, setLength] = useState(0)
 
   useEffect(() => {
-    if (instant || reducedMotion()) return
+    if (reducedMotion()) return
     const start = performance.now()
     let frame: number
     const tick = () => {
@@ -25,9 +23,9 @@ function TypedText({ text, instant = false }: { text: string; instant?: boolean 
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [instant, text])
+  }, [text])
 
-  if (instant || reducedMotion() || length >= text.length) return text
+  if (reducedMotion() || length >= text.length) return text
   return <span className="newsletter-typed">
     <span className="newsletter-typed-size" aria-hidden="true">{text}</span>
     <span aria-hidden="true">{text.slice(0, length)}<span className="newsletter-caret" /></span>
@@ -119,10 +117,7 @@ function Signup({ provider }: { provider: NewsletterConfig['provider'] }) {
 
 export function NewsletterPage({ config = newsletter }: { config?: NewsletterConfig }) {
   const [params] = useSearchParams()
-  const [turns, setTurns] = useState<{ question: Question; answered: boolean }[]>([])
-  const [announcement, setAnnouncement] = useState('')
   const thread = useRef<HTMLDivElement>(null)
-  const timers = useRef(new Set<number>())
   const issues = [...config.issues].sort((a, b) => b.date.localeCompare(a.date))
   const latest = issues[0]
   const archive = config.archiveUrl ?? '/newsletter?view=archive'
@@ -131,7 +126,6 @@ export function NewsletterPage({ config = newsletter }: { config?: NewsletterCon
     ? `The latest issue came out on ${formatDate(latest.date)}. Want the next one in your inbox?`
     : config.provider ? 'Want the first issue in your inbox? You can join below.' : 'I’m still learning by building and sharing what I find along the way. I’ll start the newsletter once I have more hands-on experience to write about.'
   const [visibleMessages, setVisibleMessages] = useState(() => reducedMotion() ? config.intro.length + 1 : 1)
-  const [skipOpening, setSkipOpening] = useState(false)
 
   useEffect(() => {
     if (showArchive || visibleMessages > config.intro.length) return
@@ -140,42 +134,11 @@ export function NewsletterPage({ config = newsletter }: { config?: NewsletterCon
     return () => window.clearTimeout(timer)
   }, [config.intro, showArchive, visibleMessages])
 
-  function answer(question: Question) {
-    if (question === replies[0]) return config.issueDescription
-    if (question === replies[1]) return config.cadence ? `Sending cadence: ${config.cadence}.` : 'A sending schedule hasn’t been announced yet.'
-    return issues.length ? `Recent issues: ${issues.slice(0, 3).map(issue => issue.title).join(', ')}. See all issues in the archive.`
-      : 'No newsletter issues have been published yet.'
-  }
-
-  function ask(question: Question) {
-    if (turns.some(turn => !turn.answered)) return
-    setSkipOpening(true)
-    setVisibleMessages(config.intro.length + 1)
-    if (reducedMotion()) {
-      setTurns(previous => [...previous, { question, answered: true }])
-      setAnnouncement(answer(question))
-      return
-    }
-    setAnnouncement('')
-    setTurns(previous => [...previous, { question, answered: false }])
-    const timer = window.setTimeout(() => {
-      timers.current.delete(timer)
-      setTurns(previous => previous.map(turn => turn.answered ? turn : { ...turn, answered: true }))
-      setAnnouncement(answer(question))
-    }, 500)
-    timers.current.add(timer)
-  }
-
-  useEffect(() => {
-    const pending = timers.current
-    return () => { pending.forEach(timer => window.clearTimeout(timer)); pending.clear() }
-  }, [])
-
   useEffect(() => {
     const pane = thread.current
     if (!pane) return
-    pane.scrollTo?.({ top: pane.scrollHeight, behavior: turns.length && !reducedMotion() ? 'smooth' : 'instant' })
-  }, [showArchive, turns, visibleMessages])
+    pane.scrollTo?.({ top: pane.scrollHeight, behavior: 'instant' })
+  }, [showArchive, visibleMessages])
 
   const stats = [
     ['Readers', config.readers], ['Cadence', config.cadence], ['Price', config.price],
@@ -194,32 +157,16 @@ export function NewsletterPage({ config = newsletter }: { config?: NewsletterCon
       {!showArchive && <>
         <div className="newsletter-thread" ref={thread} tabIndex={0} aria-label="Newsletter conversation" role="region">
           <p className="newsletter-today">Newsletter · Today</p>
-          {config.intro.slice(0, visibleMessages).map(message => <MessageBubble key={message}><TypedText text={message} instant={skipOpening} /></MessageBubble>)}
+          {config.intro.slice(0, visibleMessages).map(message => <MessageBubble key={message}><TypedText text={message} /></MessageBubble>)}
           {latest && visibleMessages > config.intro.length && (
             <IssueLink url={latest.url} className="newsletter-issue-preview">
               {latest.cover && <img src={latest.cover.src} alt={latest.cover.alt} />}
               <div><strong>{latest.title}</strong><p>{latest.domain} · {latest.readingTime}</p></div>
             </IssueLink>
           )}
-          {visibleMessages > config.intro.length && <MessageBubble><TypedText text={invitation} instant={skipOpening} /></MessageBubble>}
-          {turns.map(({ question, answered }, index) => <div className="newsletter-turn" key={index}>
-            <p className="newsletter-visitor">{question}</p>
-            {answered ? <div className="newsletter-reply">
-              <MessageBubble>{question === replies[2] && issues.length ? <>
-                <p><TypedText text="Here are the latest issues." /></p>
-                <ul>{issues.slice(0, 3).map(issue => <li key={issue.url}><IssueLink url={issue.url}>{issue.title}</IssueLink></li>)}</ul>
-                <IssueLink url={archive}>See all issues</IssueLink>
-              </> : <TypedText text={answer(question)} />}</MessageBubble>
-            </div> : <span aria-hidden="true" className="newsletter-typing">•••</span>}
-          </div>)}
+          {visibleMessages > config.intro.length && <MessageBubble><TypedText text={invitation} /></MessageBubble>}
         </div>
-        <div className="newsletter-composer">
-          <div className="newsletter-replies" aria-label="Quick replies" role="group">
-            {replies.map(question => <button key={question} type="button" aria-disabled={turns.some(turn => !turn.answered)} onClick={() => ask(question)}>{question}</button>)}
-          </div>
-          <p className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</p>
-          {config.provider && <Signup provider={config.provider} />}
-        </div>
+        {config.provider && <div className="newsletter-composer"><Signup provider={config.provider} /></div>}
       </>}
       <div className="newsletter-profile">
         <div className="newsletter-profile-heading">

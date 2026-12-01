@@ -14,18 +14,8 @@
 .newsletter-issue-preview strong { display: block; font-size: 1.05rem; line-height: 1.25; }
 .newsletter-issue-preview p { margin-top: .25rem; color: var(--color-muted); font-size: .85rem; }
 .newsletter-issue-preview:hover strong, .newsletter-links-heading a:hover, .newsletter-issue-list a:hover strong { text-decoration: underline; }
-.newsletter-turn { display: grid; width: 100%; gap: .5rem; }
-.newsletter-visitor { justify-self: end; color: white; background: var(--color-message); border-radius: 1rem 1rem .3rem 1rem; padding: .55rem .9rem; }
-.newsletter-typing { justify-self: start; color: var(--color-muted); letter-spacing: .2em; padding: .35rem .8rem; border-radius: 999px; background: var(--color-soft); animation: newsletter-typing 500ms alternate infinite; }
-.newsletter-reply { animation: newsletter-appear 160ms ease-out both; }
-.newsletter-reply ul { margin-block: .45rem; list-style: disc; padding-inline-start: 1.15rem; }
-.newsletter-reply a { text-decoration: underline; text-underline-offset: .15em; }
-@keyframes newsletter-typing { to { opacity: .45; } }
-@keyframes newsletter-appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .newsletter-composer, .newsletter-profile { padding: clamp(.85rem, 3vw, 1.5rem); }
-.newsletter-replies { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .7rem; }
-.newsletter-replies button { min-height: 44px; padding: .35rem .75rem; border: 1px solid var(--color-line); border-radius: 999px; font-size: .85rem; }
-.newsletter-replies button:hover, .newsletter-hosted:hover { background: var(--color-soft); }
+.newsletter-hosted:hover { background: var(--color-soft); }
 .newsletter-email-field { display: flex; gap: .35rem; align-items: center; border: 1px solid var(--color-line); border-radius: 999px; padding: .25rem; background: var(--color-conversation); }
 .newsletter-email-field input { flex: 1; width: 0; min-height: 44px; padding-inline: .65rem; border-radius: 999px; scroll-margin-block: 1rem; }
 .newsletter-email-field button { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; color: white; background: var(--color-message); font-size: 1.35rem; }
@@ -44,7 +34,6 @@
 .newsletter-links-heading a, .newsletter-issue-list time { color: var(--color-muted); font-size: .85rem; }
 .newsletter-issue-list a { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; border-top: 1px solid var(--color-line); padding: .65rem .15rem; }
 @media (max-width: 30rem) { .newsletter-issue-list a { grid-template-columns: 1fr; gap: .2rem; } }
-@media (prefers-reduced-motion: reduce) { .newsletter-typing, .newsletter-reply { animation: none; } }
 
 .newsletter-typed { display: inline-grid; }
 .newsletter-typed > span:not(.sr-only) { grid-area: 1 / 1; }

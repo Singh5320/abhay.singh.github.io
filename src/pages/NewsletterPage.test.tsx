@@ -6,7 +6,7 @@ import { newsletter } from '../config/newsletter'
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals() })
 
-it('shows real issue metadata and answers all three quick replies without moving focus', async () => {
+it('shows issue metadata and opens the archive without quick replies', async () => {
   vi.useFakeTimers()
   render(<MemoryRouter><NewsletterPage config={{
     ...newsletter, cadence: 'Monthly', issues: [
@@ -18,21 +18,8 @@ it('shows real issue metadata and answers all three quick replies without moving
   for (let i = 0; i < 4; i++) await act(async () => { await vi.advanceTimersByTimeAsync(2500) })
   expect(within(thread).getByRole('link', { name: /Latest issue/ })).toHaveAttribute('href', '/writing/latest')
   expect(within(thread).getByText(/The latest issue came out on Nov 1, 2026/)).toBeVisible()
-  for (const [question, answer] of [
-    ['What’s in an issue?', newsletter.issueDescription],
-    ['How often?', 'Sending cadence: Monthly.'],
-    ['Show me past issues', 'Here are the latest issues.'],
-  ]) {
-    const button = screen.getByRole('button', { name: question })
-    button.focus()
-    fireEvent.click(button)
-    expect(within(thread).getByText('•••')).toBeVisible()
-    await act(async () => { await vi.advanceTimersByTimeAsync(500) })
-    await act(async () => { await vi.advanceTimersByTimeAsync(1600) })
-    expect(within(thread).getAllByText(answer).at(-1)).toBeVisible()
-    expect(button).toHaveFocus()
-  }
-  fireEvent.click(within(thread).getByRole('link', { name: 'See all issues' }))
+  expect(screen.queryByRole('group', { name: 'Quick replies' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('link', { name: 'Show all' }))
   expect(screen.getByRole('heading', { name: 'All issues' })).toBeVisible()
   expect(screen.getByRole('link', { name: /Earlier issue/ })).toHaveAttribute('href', '/writing/earlier')
 })
