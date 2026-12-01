@@ -1,3 +1,6 @@
+import section07Photo from '../assets/article-bigcommerce-07.jpg'
+import section02Photo from '../assets/article-bigcommerce-02.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-bigcommerce.jpg'
 import type { WritingPost } from '../config/writing'
 
@@ -39,6 +42,12 @@ export const bigcommerce = {
       <p>{"These are existing capabilities, not features I am claiming BigCommerce overlooked."}</p>
       <p>{"The interesting question is how to evaluate whether those capabilities improve customer decisions and merchant economics."}</p>
       <h2>{"02. The three customer problems worth solving"}</h2>
+      <ArticlePhoto
+        src={section02Photo} width={1100} height={1650}
+        alt="Rows of skincare products and cosmetics on store shelves"
+        caption="A broad assortment gives shoppers more options and makes it harder to compare them."
+        source="https://www.pexels.com/photo/beauty-products-on-shelves-3735625/"
+      />
       <p>{"I would focus on three problems."}</p>
       <h3>{"Decision fatigue"}</h3>
       <p>{"Large catalogs give shoppers more options, but more options don't always make decisions easier."}</p>
@@ -137,6 +146,12 @@ export const bigcommerce = {
       <p>{"I would also track repeat usage and subsequent customer satisfaction."}</p>
       <p>{"The key is to evaluate the entire purchase outcome, not just the moment a product enters the cart."}</p>
       <h2>{"07. The experiment I would run"}</h2>
+      <ArticlePhoto
+        src={section07Photo} width={1100} height={1648}
+        alt="A shopper holds a smartphone and credit card"
+        caption="Test whether guided shopping helps customers make better purchase decisions."
+        source="https://www.pexels.com/photo/a-person-using-a-smartphone-doing-online-shopping-8938731/"
+      />
       <p>{"I would compare three experiences using randomised assignment."}</p>
       <h3>{"Control: Standard storefront"}</h3>
       <p>{"Customers browse, search, filter, and compare products using the existing interface."}</p>

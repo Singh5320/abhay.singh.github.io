@@ -1,3 +1,6 @@
+import section06Photo from '../assets/article-delhivery-06.jpg'
+import section03Photo from '../assets/article-delhivery-03.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-delhivery.jpg'
 import type { WritingPost } from '../config/writing'
 
@@ -56,6 +59,12 @@ export const delhivery = {
       <p>{"For example, better routing won't fix an incorrect address. Similarly, more precise delivery estimates won't help if the underlying dispatch schedule is unreliable."}</p>
       <p>{"The first responsibility of a product team is to distinguish the causes before deciding what to build."}</p>
       <h2>{"03. Finding the root cause before building a solution"}</h2>
+      <ArticlePhoto
+        src={section03Photo} width={1100} height={1650}
+        alt="A courier carries a cardboard parcel to a doorstep"
+        caption="A failed doorstep handoff can turn one order into several delivery attempts."
+        source="https://www.pexels.com/photo/delivery-woman-carrying-a-box-6170470/"
+      />
       <p>{"I would begin with shipment-level operational data."}</p>
       <p>{"The analysis would examine attempt timestamps, failure reasons, route sequences, address quality, customer communication, driver workload, and eventual delivery outcomes."}</p>
       <p>{"I would then segment failures by geography, building type, time of day, route density, and service category."}</p>
@@ -97,6 +106,12 @@ export const delhivery = {
       <p>{"If that hypothesis holds, availability signals could subsequently inform dynamic route sequencing."}</p>
       <p>{"If it doesn't, the team should investigate other failure causes rather than expanding the feature."}</p>
       <h2>{"06. The unit economics behind the idea"}</h2>
+      <ArticlePhoto
+        src={section06Photo} width={1100} height={733}
+        alt="Two warehouse workers handle a parcel in an aisle lined with boxes"
+        caption="Handling and repeat attempts both factor into the cost of completing a delivery."
+        source="https://www.pexels.com/photo/workers-walking-along-aisle-in-warehouse-4487383/"
+      />
       <p>{"Consider a hypothetical operation processing 100,000 shipments."}</p>
       <p>{"Assume:"}</p>
       <ul>

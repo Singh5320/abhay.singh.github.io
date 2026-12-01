@@ -1,3 +1,6 @@
+import section09Photo from '../assets/article-stripe-treasury-agents-09.jpg'
+import section03Photo from '../assets/article-stripe-treasury-agents-03.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-stripe-treasury-agents.jpg'
 import type { WritingPost } from '../config/writing'
 
@@ -47,6 +50,12 @@ export const stripeTreasuryAgents = {
       <p>{"The central product question is:"}</p>
       <p>{"How can financial infrastructure enable autonomous transactions without requiring businesses to surrender control?"}</p>
       <h2>{"03. The real problem is delegated authority"}</h2>
+      <ArticlePhoto
+        src={section03Photo} width={1100} height={733}
+        alt="Two people review financial documents with a calculator"
+        caption="Delegated payment authority starts with deciding who can spend, how much, and under what conditions."
+        source="https://www.pexels.com/photo/preparing-documents-inside-the-office-6964119/"
+      />
       <p>{"Suppose a company gives an AI procurement agent access to a payment instrument."}</p>
       <p>{"The agent is instructed to purchase cloud computing capacity whenever utilisation exceeds a specified threshold."}</p>
       <p>{"At first, the workflow appears straightforward."}</p>
@@ -146,6 +155,12 @@ export const stripeTreasuryAgents = {
       <p>{"This matters because even a small number of costly errors could eliminate the savings from thousands of successful automated transactions."}</p>
       <p>{"The financial case for autonomy therefore depends as much on risk management as on automation efficiency."}</p>
       <h2>{"09. The experiment I would run"}</h2>
+      <ArticlePhoto
+        src={section09Photo} width={1100} height={733}
+        alt="Hands typing on a laptop with code on the screen"
+        caption="A pilot can test how often human review catches a payment the agent should not make."
+        source="https://www.pexels.com/photo/person-typing-on-laptop-5473892/"
+      />
       <p>{"I would begin with a shadow-mode pilot."}</p>
       <p>{"The AI agent would generate proposed payment decisions without executing them."}</p>
       <p>{"Those decisions would be compared with actions taken by authorised employees."}</p>

@@ -1,3 +1,6 @@
+import section06Photo from '../assets/article-feature-adoption-06.jpg'
+import section02Photo from '../assets/article-feature-adoption-02.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-feature-adoption.jpg'
 import type { WritingPost } from '../config/writing'
 
@@ -38,6 +41,12 @@ export const featureAdoption = {
       <p>{"The problem isn't that adoption is meaningless."}</p>
       <p>{"It's that adoption is an incomplete measure of success."}</p>
       <h2>{"02. Start with the problem, not the dashboard"}</h2>
+      <ArticlePhoto
+        src={section02Photo} width={1100} height={733}
+        alt="A person uses a smartphone app at a desk"
+        caption="Opening a feature is easy to count. The harder question is whether it helped the user finish the job."
+        source="https://www.pexels.com/photo/person-holding-a-smartphone-892757/"
+      />
       <p>{"Before launching a feature, I would ask three questions:"}</p>
       <ol>
         <li>{"What user problem are we solving?"}</li>
@@ -108,6 +117,12 @@ export const featureAdoption = {
       <p>{"Recommendations could disproportionately promote low-margin products, increase returns, or require expensive infrastructure."}</p>
       <p>{"A feature that generates more revenue but destroys incremental profit is not a clear success."}</p>
       <h2>{"06. What a hypothetical result might reveal"}</h2>
+      <ArticlePhoto
+        src={section06Photo} width={1100} height={733}
+        alt="People review printed charts during a meeting"
+        caption="Compare outcomes across groups before interpreting a lift in feature usage."
+        source="https://www.pexels.com/photo/close-up-of-holding-papers-with-graphs-8171183/"
+      />
       <p>{"Suppose an experiment includes 100,000 eligible users in each group."}</p>
       <table aria-label="Hypothetical experiment results">
         <thead><tr><th scope="col">{"Metric"}</th><th scope="col">{"Control"}</th><th scope="col">{"Treatment"}</th></tr></thead>

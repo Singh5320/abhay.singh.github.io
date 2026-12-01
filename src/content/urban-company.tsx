@@ -1,3 +1,5 @@
+import section02Photo from '../assets/article-urban-company-02.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-urban-company.jpg'
 import workflow from '../assets/service-confidence-workflow.jpg'
 import type { WritingPost } from '../config/writing'
@@ -41,6 +43,12 @@ export const urbanCompany = {
       <p>{"Repeat-user NTV contribution is also not the same metric as customer retention rate. It measures the share of transaction value coming from repeat users, rather than the percentage of customers returning."}</p>
       <p>{"That distinction matters when deciding which metric to improve."}</p>
       <h2>{"02. The real friction: uncertainty after service completion"}</h2>
+      <ArticlePhoto
+        src={section02Photo} width={1100} height={1650}
+        alt="A technician uses tools to repair an air conditioner"
+        caption="A service guarantee matters most when the first visit appears successful but the problem returns."
+        source="https://www.pexels.com/photo/man-repairing-an-aircon-5463580/"
+      />
       <p>{"Home services are different from conventional ecommerce."}</p>
       <p>{"When purchasing a physical product, customers can often inspect its appearance, compare specifications, and request a return."}</p>
       <p>{"Many home services are harder to evaluate."}</p>

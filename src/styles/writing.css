@@ -182,3 +182,8 @@
 .writing-read-link { justify-self: start; font-weight: 700; }
 .writing-row-title { display: grid; gap: .2rem; }
 .writing-row-title time { color: var(--color-muted); font-size: .875rem; }
+
+.writing-prose .article-photo { margin-block: 1rem 1.6rem; }
+.article-photo[data-portrait="true"] { max-width: 24rem; margin-inline: auto; }
+.article-photo[data-portrait="true"] img { aspect-ratio: 4 / 5; object-fit: cover; }
+.article-photo figcaption { margin-top: .5rem; color: var(--color-muted); font-size: .85rem; line-height: 1.5; }
