@@ -1,3 +1,5 @@
+import section08Photo from '../assets/article-feature-adoption-08.jpg'
+import section04Photo from '../assets/article-feature-adoption-04.jpg'
 import section06Photo from '../assets/article-feature-adoption-06.jpg'
 import section02Photo from '../assets/article-feature-adoption-02.jpg'
 import { ArticlePhoto } from '../components/ui/ArticlePhoto'
@@ -80,6 +82,12 @@ export const featureAdoption = {
       <p>{"A reporting assistant should not be judged using the same primary metric as a checkout improvement."}</p>
       <p><strong>{"The success metric should reflect the job the feature was built to perform."}</strong></p>
       <h2>{"04. Why segmentation changes the story"}</h2>
+      <ArticlePhoto
+        src={section04Photo} width={1100} height={1653}
+        alt="A team meeting in front of a wall of sticky notes"
+        caption="Break results down by user group to see who benefited."
+        source="https://www.pexels.com/photo/office-workers-at-a-meeting-4623486/"
+      />
       <p>{"Aggregate adoption can hide important differences between users."}</p>
       <p>{"Imagine 10,000 people try a feature."}</p>
       <p>{"Of those, 8,000 are new users exploring the product, while 2,000 are experienced customers attempting to solve a recurring problem."}</p>
@@ -155,6 +163,12 @@ export const featureAdoption = {
       <p>{"A feature can create substantial value without encouraging users to spend more time in the product."}</p>
       <p><strong>{"Sometimes, the best product experience is the one that requires fewer interactions."}</strong></p>
       <h2>{"08. The danger of optimising a proxy metric"}</h2>
+      <ArticlePhoto
+        src={section08Photo} width={1100} height={619}
+        alt="Two people reviewing charts at a desk"
+        caption="Pair usage metrics with a measure of task completion."
+        source="https://www.pexels.com/photo/a-person-writing-on-a-paper-with-graph-6779570/"
+      />
       <p>{"When teams set aggressive targets around a single metric, behaviour can shift towards improving the number rather than the underlying outcome."}</p>
       <p>{"This is closely related to Goodhart's law: once a measure becomes a target, it can become less useful as a measure."}</p>
       <p>{"If a team is rewarded only for feature adoption, it may add more prompts, notifications, or prominent entry points."}</p>

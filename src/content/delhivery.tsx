@@ -1,3 +1,5 @@
+import section05Photo from '../assets/article-delhivery-05.jpg'
+import section01Photo from '../assets/article-delhivery-01.jpg'
 import section06Photo from '../assets/article-delhivery-06.jpg'
 import section03Photo from '../assets/article-delhivery-03.jpg'
 import { ArticlePhoto } from '../components/ui/ArticlePhoto'
@@ -29,6 +31,12 @@ export const delhivery = {
       <p>{"The cost isn't just the second trip. It's the delivery capacity that could have been used elsewhere."}</p>
       <p><strong>{"What if a logistics company's next growth opportunity came from reducing avoidable delivery failures rather than adding another customer-facing feature?"}</strong></p>
       <h2>{"01. Why Delhivery is an interesting business to study"}</h2>
+      <ArticlePhoto
+        src={section01Photo} width={1100} height={733}
+        alt="A fleet of white delivery vans"
+        caption="Small gains can add up across a delivery network."
+        source="https://www.pexels.com/photo/fleet-of-white-vans-parked-in-a-row-outdoors-31573459/"
+      />
       <p>{"Delhivery operates one of India's major logistics networks, providing express parcel delivery, part-truckload freight, supply chain services, and other logistics solutions."}</p>
       <p>{"Unlike a purely digital product, every shipment creates physical work. Packages must be collected, transported, sorted, dispatched, and delivered. Some must also be returned."}</p>
       <p>{"The network carries substantial fixed and semi-fixed costs, including facilities, transportation capacity, technology, and workforce infrastructure."}</p>
@@ -95,6 +103,12 @@ export const delhivery = {
       <p>{"These three capabilities form a possible longer-term product direction."}</p>
       <p>{"However, I would not build all three simultaneously."}</p>
       <h2>{"05. The MVP I would prioritise"}</h2>
+      <ArticlePhoto
+        src={section05Photo} width={1100} height={1650}
+        alt="A smartphone displaying a route inside a car"
+        caption="Better address information can improve the odds of a successful first attempt."
+        source="https://www.pexels.com/photo/person-holding-black-android-smartphone-6169861/"
+      />
       <p>{"My first experiment would focus on "}<strong>{"proactive availability confirmation for high-risk deliveries"}</strong>{"."}</p>
       <p>{"It is narrower than rebuilding the routing engine, requires fewer operational dependencies, and could reveal whether customer availability is a meaningful cause of failed attempts."}</p>
       <p>{"The pilot would target selected urban delivery clusters with sufficient failed-attempt volume."}</p>

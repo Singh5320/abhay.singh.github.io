@@ -1,3 +1,5 @@
+import section08Photo from '../assets/article-bigcommerce-08.jpg'
+import section04Photo from '../assets/article-bigcommerce-04.jpg'
 import section07Photo from '../assets/article-bigcommerce-07.jpg'
 import section02Photo from '../assets/article-bigcommerce-02.jpg'
 import { ArticlePhoto } from '../components/ui/ArticlePhoto'
@@ -83,6 +85,12 @@ export const bigcommerce = {
       <p>{"My initial pilot would prioritise high-intent comparison shoppers in a category with sufficiently structured product data."}</p>
       <p>{"Their task is relatively clear, and product recommendation quality can be evaluated against explicit requirements."}</p>
       <h2>{"04. What I would include in the MVP"}</h2>
+      <ArticlePhoto
+        src={section04Photo} width={1100} height={1650}
+        alt="Leather shoes arranged on a store shelf"
+        caption="Recommendations are more useful when shoppers can see what makes each option different."
+        source="https://www.pexels.com/photo/a-man-arranging-leather-shoes-in-display-at-a-store-5264901/"
+      />
       <p>{"I would design the MVP around four capabilities."}</p>
       <h3>{"Conversational needs discovery"}</h3>
       <p>{"The assistant should ask only questions that meaningfully improve its recommendation."}</p>
@@ -168,6 +176,12 @@ export const bigcommerce = {
       <p>{"Customers buying familiar, inexpensive products may prefer traditional search and filtering."}</p>
       <p>{"The experiment should identify where conversational assistance adds value rather than assuming it belongs everywhere."}</p>
       <h2>{"08. The real competitive advantage may be product data"}</h2>
+      <ArticlePhoto
+        src={section08Photo} width={1100} height={1467}
+        alt="Three boxed products displayed on a white shelf"
+        caption="Structured product data gives a shopping assistant concrete details to compare."
+        source="https://www.pexels.com/photo/minimalist-shelf-display-with-products-33733875/"
+      />
       <p>{"A shopping agent is only as reliable as the information available to it."}</p>
       <p>{"If a merchant's catalog contains incomplete compatibility information, outdated prices, inconsistent attributes, or missing product documentation, an AI model cannot reliably compensate by generating more persuasive language."}</p>
       <p>{"It may instead produce convincing but incorrect recommendations."}</p>

@@ -1,3 +1,5 @@
+import section08Photo from '../assets/article-urban-company-08.jpg'
+import section06Photo from '../assets/article-urban-company-06.jpg'
 import section02Photo from '../assets/article-urban-company-02.jpg'
 import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-urban-company.jpg'
@@ -107,6 +109,12 @@ export const urbanCompany = {
       <p>{"An initial pilot could focus on AC repair or plumbing in one sufficiently dense market, subject to actual failure-volume data."}</p>
       <p>{"I would avoid launching with routine salon appointments or every cleaning service simultaneously. Their failure definitions, customer expectations, and recovery economics may differ substantially."}</p>
       <h2>{"06. How I would measure success"}</h2>
+      <ArticlePhoto
+        src={section06Photo} width={1100} height={733}
+        alt="Customer support staff wearing headsets"
+        caption="Support contacts and repeat visits can reveal problems a rating misses."
+        source="https://www.pexels.com/photo/call-center-agent-working-8867267/"
+      />
       <p>{"The north-star business metric for the experiment would be:"}</p>
       <p><strong>{"Incremental contribution profit per eligible customer over a defined follow-up period."}</strong></p>
       <p>{"This combines customer behaviour with the cost of delivering additional service quality."}</p>
@@ -143,6 +151,12 @@ export const urbanCompany = {
       </ul>
       <p>{"I would set numerical thresholds only after studying the baseline data and calculating the experiment's statistical power."}</p>
       <h2>{"08. The trade-offs a PM cannot ignore"}</h2>
+      <ArticlePhoto
+        src={section08Photo} width={1100} height={734}
+        alt="A worker checking a clipboard beside a van"
+        caption="Include the cost of follow-up visits when evaluating a guarantee."
+        source="https://www.pexels.com/photo/man-checking-his-clipboard-6407388/"
+      />
       <p>{"There are at least four important trade-offs."}</p>
       <p><strong>{"Better guarantees versus cost."}</strong>{" Generous recovery policies might improve customer confidence, but unnecessary revisits and excessive compensation can weaken margins."}</p>
       <p><strong>{"Higher quality versus capacity."}</strong>{" Additional inspections may improve reliability but reduce the number of appointments professionals can complete."}</p>

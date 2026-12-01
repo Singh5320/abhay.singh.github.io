@@ -1,3 +1,7 @@
+import section09Photo from '../assets/article-klaviyo-09.jpg'
+import section03Photo from '../assets/article-klaviyo-03.jpg'
+import section01Photo from '../assets/article-klaviyo-01.jpg'
+import { ArticlePhoto } from '../components/ui/ArticlePhoto'
 import cover from '../assets/writing-klaviyo.jpg'
 import recovery from '../assets/klaviyo-recovery.jpg'
 import measurement from '../assets/klaviyo-measurement.jpg'
@@ -30,6 +34,12 @@ export const klaviyo = {
       <p>{"These scenarios look identical in a conventional attribution report, but their business value is different."}</p>
       <p>{"That distinction creates one of the most interesting product problems in e-commerce marketing: maximising attributed conversions does not necessarily maximise incremental profit."}</p>
       <h2>{"01. Why abandoned carts matter"}</h2>
+      <ArticlePhoto
+        src={section01Photo} width={1100} height={734}
+        alt="An online checkout open on a laptop"
+        caption="A cart shows interest but rarely tells you why a shopper stopped."
+        source="https://www.pexels.com/photo/pizza-couple-laptop-girl-6407760/"
+      />
       <p>{"According to Baymard Institute's 2026 compilation of 50 cart-abandonment studies, the average documented cart-abandonment rate is approximately 70%."}</p>
       <p>{"But not every abandoned cart represents a lost sale."}</p>
       <p>{"Baymard's consumer research found that 42% of surveyed US shoppers had abandoned a cart because they were browsing or weren't ready to purchase."}</p>
@@ -48,6 +58,12 @@ export const klaviyo = {
       <p><strong>{"The opportunity is to make incremental business value, rather than attributed revenue alone, a stronger organising principle for recovery decisions."}</strong></p>
       <p>{"A retailer using Klaviyo can already configure many of the interventions discussed here. My proposal concerns how a more explicitly incrementality-aware decision system could evaluate and optimise them."}</p>
       <h2>{"03. The data makes the opportunity interesting"}</h2>
+      <ArticlePhoto
+        src={section03Photo} width={1100} height={728}
+        alt="A laptop and envelopes on a desk"
+        caption="A reminder can receive credit for an order that would have happened anyway."
+        source="https://www.pexels.com/photo/close-up-photo-of-laptop-on-white-surface-293333/"
+      />
       <p>{"Klaviyo's 2026 abandoned-cart benchmark report found:"}</p>
       <ul>
         <li>{"Average email revenue per recipient: $6.77."}</li>
@@ -178,6 +194,12 @@ export const klaviyo = {
       <p>{"The implication for product teams is that open rates, clicks, and immediate purchases cannot fully describe the quality of a communication strategy."}</p>
       <p>{"A successful intervention should improve customer outcomes without exhausting the customer's willingness to engage."}</p>
       <h2>{"09. The business and product trade-offs"}</h2>
+      <ArticlePhoto
+        src={section09Photo} width={1100} height={734}
+        alt="Hands using a calculator alongside documents"
+        caption="Discounts and delivery costs change the value of a recovered order."
+        source="https://www.pexels.com/photo/a-person-using-calculator-7654591/"
+      />
       <h3>{"Personalisation versus complexity"}</h3>
       <p>{"More segmentation can make messages more relevant, but highly customised systems require better data, experimentation infrastructure, and ongoing monitoring."}</p>
       <p>{"A simple, reliable flow may outperform a sophisticated system trained on poor-quality data."}</p>

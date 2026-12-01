@@ -1,3 +1,5 @@
+import section08Photo from '../assets/article-stripe-treasury-agents-08.jpg'
+import section05Photo from '../assets/article-stripe-treasury-agents-05.jpg'
 import section09Photo from '../assets/article-stripe-treasury-agents-09.jpg'
 import section03Photo from '../assets/article-stripe-treasury-agents-03.jpg'
 import { ArticlePhoto } from '../components/ui/ArticlePhoto'
@@ -102,6 +104,12 @@ export const stripeTreasuryAgents = {
       <p>{"That makes preventive controls particularly important."}</p>
       <p>{"A product should not promise universal rollback when the underlying financial infrastructure cannot provide it."}</p>
       <h2>{"05. Where I would start"}</h2>
+      <ArticlePhoto
+        src={section05Photo} width={1100} height={734}
+        alt="Two people packing online orders"
+        caption="Routine purchases offer a starting point for testing delegated spending."
+        source="https://www.pexels.com/photo/woman-sitting-at-the-table-and-packing-orders-7857532/"
+      />
       <p>{"I would not launch with unrestricted autonomous payments."}</p>
       <p>{"My initial customer segment would be businesses with frequent, predictable, low-value operational purchases."}</p>
       <p>{"Examples might include approved software subscriptions, cloud infrastructure usage, or routine procurement from established vendors."}</p>
@@ -144,6 +152,12 @@ export const stripeTreasuryAgents = {
       <p>{"Similarly, a system that blocks every transaction may be safe in one narrow sense but commercially useless."}</p>
       <p>{"The product must balance efficiency and control."}</p>
       <h2>{"08. The economics of financial autonomy"}</h2>
+      <ArticlePhoto
+        src={section08Photo} width={1100} height={1650}
+        alt="A financial chart on a laptop beside documents"
+        caption="Compare time saved with the cost of oversight and exceptions."
+        source="https://www.pexels.com/photo/businessman-people-laptop-office-8062355/"
+      />
       <p>{"Consider a hypothetical business processing 20,000 routine purchasing requests per month."}</p>
       <p>{"Suppose each request requires four minutes of administrative work."}</p>
       <p>{"That represents approximately 1,333 hours of monthly effort."}</p>
