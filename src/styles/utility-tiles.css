@@ -142,13 +142,17 @@
 @media (max-width: 480px) {
   .reference-grid .portrait-tile,
   .reference-grid .office-hours-tile {
-    align-self: stretch;
+    align-self: start;
+    aspect-ratio: 1;
     min-height: 0;
   }
   .reference-grid .office-hours-tile {
     max-width: none;
+    overflow: auto;
+    overscroll-behavior: contain;
     padding: clamp(.5rem, 2.5vw, .75rem);
   }
+  .office-hours-tile > * { flex-shrink: 0; }
   .office-hours-tile .office-date { font-size: 1.9rem; }
   .office-hours-tile .office-principle { padding: .4rem; }
   .office-hours-tile .office-principle > p:not(.office-principle-theme) { font-size: .8rem; }
