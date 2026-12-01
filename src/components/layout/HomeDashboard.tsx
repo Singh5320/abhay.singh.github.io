@@ -47,7 +47,7 @@ export function HomeDashboard() {
   return <><h1 className="sr-only">Home</h1><DashboardGrid>
     <section className="reference-tile intro-tile">
       <h2>Hi, <span lang="hi">नमस्ते</span></h2>
-      <p>Abhay Singh is a product builder.</p>
+      <p>Myself Abhay Singh, a product builder.</p>
       <div className="intro-divider"/>
       <p>Welcome to my personal website.</p>
       <p className="text-muted">Mech engineer still figuring things out, with a PM brain that won't shut up. Learning something new every day and loving it.</p>
@@ -57,6 +57,14 @@ export function HomeDashboard() {
         <blockquote className="text-muted italic">“People think focus means saying yes to the thing you've got to focus on. But that's not what it means at all. It means saying no to the hundred other good ideas that there are.”</blockquote>
         <figcaption className="mt-2 text-sm text-muted">— Steve Jobs</figcaption>
       </figure>
+      {contact.resume && (
+        <a className="home-contact-resume intro-resume" href={contact.resume} download="Abhay-Singh-Resume.pdf">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" />
+          </svg>
+          Download résumé
+        </a>
+      )}
     </section>
     <Link to="/about" className="reference-tile portrait-tile" aria-label="About Abhay Singh">
       <img src={portrait} alt="Portrait of Abhay Singh" width="1254" height="1254" className="absolute inset-0 size-full object-cover object-center max-[480px]:object-[50%_30%]" />

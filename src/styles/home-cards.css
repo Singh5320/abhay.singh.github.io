@@ -103,3 +103,13 @@
 @media (max-width: 360px) {
   .reference-grid .home-contact { padding: .35rem; gap: .25rem; }
 }
+
+.reference-grid .intro-resume {
+  margin-block-start: 1.5rem;
+  min-height: 48px;
+  padding: .65rem 1rem;
+  background-color: color-mix(in srgb, var(--color-soft) 45%, transparent);
+  backdrop-filter: blur(12px);
+  font-size: .9rem;
+}
+.reference-grid .intro-resume:hover { background-color: var(--color-soft); }
