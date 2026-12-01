@@ -9,7 +9,7 @@ type ArticlePhotoProps = {
 
 export function ArticlePhoto({ src, width, height, alt, caption, source }: ArticlePhotoProps) {
   return (
-    <figure className="article-photo" data-portrait={height > width}>
+    <figure className="article-photo">
       <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
       <figcaption>{caption} <a href={source}>Photo via Pexels</a></figcaption>
     </figure>

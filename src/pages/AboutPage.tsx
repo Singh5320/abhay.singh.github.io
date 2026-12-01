@@ -12,7 +12,7 @@ const notes = [
   {
     id: 'about-me', title: 'A little about me.', preview: 'Product, business, and the curiosity that connects them.',
     body: <>
-      <p><strong><span className="about-keyword">Hey, I’m Abhay Singh</span>. A <span className="about-keyword">future product builder</span>, <span className="about-keyword">engineering student</span>, and naturally curious human based out of <span className="about-keyword">dil waalo ki dilli</span> (Delhi).</strong></p>
+      <p><strong><span className="about-keyword">Hey, I’m Abhay Singh</span>. A <span className="about-keyword">future product builder</span>, <span className="about-keyword">engineering student</span>, and naturally curious human based out of <span className="whitespace-nowrap"><span className="about-keyword">dil waalo ki dilli</span> (Delhi).</span></strong></p>
       <p><span className="about-keyword">Engineered to build</span>. <span className="about-keyword">Curious about business</span>. Happiest when an idea becomes something real.</p>
       <p>I study engineering, but my curiosity rarely stays within the syllabus. I’m equally interested in <span className="about-keyword">why people buy things</span>, <span className="about-keyword">how businesses grow</span>, <span className="about-keyword">why products fail</span>, and what makes an idea worth building in the first place.</p>
       <p>That curiosity has taken me into <span className="about-keyword">product strategy, growth, founder’s office</span>, <span className="about-keyword">partnerships, and event production</span>. Different worlds, but usually the same obsession: <strong className="about-keyword">figuring out what could work better.</strong></p>

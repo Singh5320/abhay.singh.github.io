@@ -50,8 +50,15 @@
 .writing-card { display: flex; flex-direction: column; }
 .writing-card:hover, .writing-card:focus-visible { border-color: var(--color-muted); }
 .writing-card:hover h2, .writing-card:focus-visible h2 { text-decoration: underline; text-underline-offset: .15em; }
-.writing-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--radius-shell) - 1px); }
-.writing-card .writing-cover { border-end-start-radius: 0; border-end-end-radius: 0; }
+.writing-cover,
+.writing-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
 .writing-copy { display: grid; align-content: start; gap: .65rem; }
 .writing-copy h2, .writing-highlight blockquote { font-size: 1.2rem; font-weight: 650; line-height: 1.25; }
 .writing-lead, .writing-highlight { grid-column: 1 / -1; }
@@ -103,10 +110,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .writing-featured:has(> :only-child) .writing-cover {
-    height: 100%;
-    border-radius: calc(var(--radius-shell) - 1px) 0 0 calc(var(--radius-shell) - 1px);
-  }
   .writing-featured:has(> :only-child) .writing-copy { align-content: center; }
 }
 .writing-article { max-width: 52rem; }
@@ -129,7 +132,6 @@
 .writing-prose th { background: var(--color-soft); }
 .writing-prose th:first-child { width: 40%; }
 .writing-prose figure { margin-block: .5rem; }
-.writing-prose figure img { width: 100%; border-radius: var(--radius-panel); }
 
 .writing-share { border-top: 1px solid var(--color-line); padding-top: 1.25rem; }
 .writing-share h2 { font-size: 1.2rem; font-weight: 650; }
@@ -184,6 +186,4 @@
 .writing-row-title time { color: var(--color-muted); font-size: .875rem; }
 
 .writing-prose .article-photo { margin-block: 1rem 1.6rem; }
-.article-photo[data-portrait="true"] { max-width: 24rem; margin-inline: auto; }
-.article-photo[data-portrait="true"] img { aspect-ratio: 4 / 5; object-fit: cover; }
 .article-photo figcaption { margin-top: .5rem; color: var(--color-muted); font-size: .85rem; line-height: 1.5; }
