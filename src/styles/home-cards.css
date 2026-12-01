@@ -120,15 +120,24 @@
   padding: 0;
   align-self: start;
   background: #09080a;
-  perspective: 900px;
+
 }
 .project-feature figure { margin: 0; }
 .project-feature img { border-radius: inherit; }
-.project-feature:focus-visible { outline-offset: 3px; }
+.project-feature figcaption {
+  margin: 0;
+  padding: .75rem 1rem;
+  color: #f2d2aa;
+  text-align: center;
+}
+.project-feature figcaption a { display: inline-flex; min-height: 32px; align-items: center; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .project-feature img { transition: transform 240ms ease; }
+  .project-feature img:active { transform: perspective(900px) rotateX(6deg) rotateY(5deg) scale(.93); }
+}
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .project-feature figure { transition: transform 240ms ease; }
-  .project-feature:is(:hover, :focus-visible) figure {
-    transform: rotateX(4deg) rotateY(-5deg) scale(.95);
+  .project-feature img:hover:not(:active) {
+    transform: perspective(900px) rotateX(4deg) rotateY(-5deg) scale(.95);
   }
 }

@@ -1,6 +1,6 @@
 import artwork from '../../assets/steve-jobs-scanline.svg'
 
-export function SteveJobsScanline({ showSource = true }: { showSource?: boolean }) {
+export function SteveJobsScanline() {
   return (
     <figure>
       <img
@@ -12,9 +12,9 @@ export function SteveJobsScanline({ showSource = true }: { showSource?: boolean 
         decoding="async"
         alt="Steve Jobs rendered as warm monochrome scanlines"
       />
-      {showSource && <figcaption className="mt-2 text-xs text-muted">
-        <a className="underline" href="https://github.com/Singh5320/steve-jobs-">View scanline source on GitHub</a>
-      </figcaption>}
+      <figcaption className="mt-2 text-xs text-muted">
+        <a className="underline" href="https://github.com/Singh5320/steve-jobs-">View on GitHub</a>
+      </figcaption>
     </figure>
   )
 }

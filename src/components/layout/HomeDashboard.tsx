@@ -140,9 +140,9 @@ export function HomeDashboard() {
     <MusicTile />
     <LocationTile />
     <ContactTile />
-    <Link to="/products" className="reference-tile project-feature" aria-label="Explore the Steve Jobs scanline experiment">
-      <SteveJobsScanline showSource={false} />
-    </Link>
+    <section className="reference-tile project-feature" aria-label="Steve Jobs scanline experiment">
+      <SteveJobsScanline />
+    </section>
     <BooksTile />
     <SearchTile />
     <TechnologyNewsTile />
