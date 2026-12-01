@@ -5,7 +5,7 @@ export function SiteNavigation() {
   const { pathname } = useLocation()
   const inProjects = ['/case-studies', '/products'].includes(pathname)
   return (
-    <nav aria-label="Main navigation" className="mx-auto w-full max-w-2xl rounded-3xl border border-line bg-surface p-1.5 shadow-sm sm:w-fit sm:rounded-full">
+    <nav aria-label="Main navigation" className="portfolio-nav mx-auto w-full max-w-2xl rounded-3xl border border-line bg-surface p-1.5 shadow-sm sm:w-fit sm:rounded-full">
       <ul className="grid grid-cols-2 gap-1 min-[440px]:grid-cols-3 sm:flex sm:flex-wrap sm:justify-center">
         {mainNavigation.map(({ path, label }) => (
           <li key={path}>

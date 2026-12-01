@@ -38,7 +38,7 @@ export function SiteLayout() {
       <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); main.current?.focus() }}>Skip to content</a>
       <header className="desktop-topbar">
         <button type="button" className="theme-switch" aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} onClick={()=>setLight(!light)}>{light ? '☾' : '☀'}</button>
-        <Container className="pt-6 pb-6">
+        <Container className="desktop-topbar-inner pt-6 pb-6">
           <SiteNavigation />
           <SearchShortcut />
         </Container>

@@ -36,10 +36,7 @@ export function ContactTile({ details = contact }: { details?: PublicContact }) 
   return (
     <section className="reference-tile home-contact" aria-label="Contact card">
       <img className="home-contact-portrait" src={details.portrait} alt="" width="60" height="60" />
-      <div>
-        <h2>{details.name}</h2>
-        <p>Got an idea to test or something to build?</p>
-      </div>
+      <h2>{details.name}</h2>
       <div className="home-contact-actions">
         {mail && <a href={mail}><ContactIcon kind="mail" />mail</a>}
         {details.linkedin && <a href={details.linkedin}><ContactIcon kind="linkedin" />linkedin</a>}

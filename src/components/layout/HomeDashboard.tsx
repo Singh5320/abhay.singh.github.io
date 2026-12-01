@@ -46,16 +46,8 @@ export function HomeDashboard() {
   const activity = linkedin ? new URL('recent-activity/all/', linkedin).href : undefined
   return <><h1 className="sr-only">Home</h1><DashboardGrid>
     <section className="reference-tile intro-tile">
-      <h2><strong>Hey, I'm Abhay 😏</strong></h2>
-      <div className="intro-divider"/>
-      <p>Welcome to my personal website.</p>
-      <p className="text-muted">Mech engineer still figuring things out, with a PM brain that won't shut up. Learning something new every day and loving it.</p>
-      <p className="text-muted">Built this Apple bento box from scratch with a lil help from AI. Still learning, so if something's broken, I'll fix it 😅</p>
-      <p className="text-muted">Obsessed with Steve Jobs since I was a kid. He taught me great products are about knowing what to cut, and I'm still learning how to say no 😌</p>
-      <figure className="mt-6 border-l-2 border-line pl-4">
-        <blockquote className="text-muted italic">“People think focus means saying yes to the thing you've got to focus on. But that's not what it means at all. It means saying no to the hundred other good ideas that there are.”</blockquote>
-        <figcaption className="mt-2 text-sm text-muted">— Steve Jobs</figcaption>
-      </figure>
+      <h2>Hi, <span lang="hi">नमस्ते</span></h2>
+      <p>Abhay Singh is a product builder.</p>
     </section>
     <Link to="/about" className="reference-tile portrait-tile" aria-label="About Abhay Singh">
       <img src={portrait} alt="Portrait of Abhay Singh" width="1254" height="1254" className="absolute inset-0 size-full object-cover object-center max-[480px]:object-[50%_30%]" />

@@ -103,3 +103,50 @@
 @media (prefers-reduced-motion: reduce) {
   .project-glass-action { transition: none; }
 }
+
+.portfolio-desktop {
+  --glass-sheen: linear-gradient(155deg, #ffffff35, #ffffff06 55%, #00000019);
+  --glass-edge: inset 0 1px 0 #ffffff57, inset 0 -1px 0 #ffffff15, 0 3px 8px #0003;
+}
+.light-theme { --glass-sheen: linear-gradient(155deg, #ffffffa0, #ffffff28 55%, #59729718); }
+.portfolio-desktop :is(.app-icon, .mini-app, .my-internet-icon, .my-internet-row-icon, .home-contact-actions a,
+  .home-contact-resume, .booth-camera-mini, .booth-tile-bottom > span, .portfolio-search-arrow, .portfolio-keycaps kbd,
+  .find-my-compass, .find-my-zoom, .home-photo-location, .technology-news-bar h2 span, .theme-switch, .portfolio-search-shortcut) {
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-edge);
+}
+.portfolio-desktop :is(.app-icon.blue, .app-icon.purple, .app-icon.orange, .app-icon.yellow, .app-icon.green) {
+  background-image: var(--glass-sheen), var(--icon-tint);
+}
+.app-icon.blue { --icon-tint: linear-gradient(#45bbfa,#1766dd); }
+.app-icon.purple { --icon-tint: linear-gradient(#bf7cfc,#7731c4); }
+.app-icon.orange { --icon-tint: linear-gradient(#ff9765,#da4c27); }
+.app-icon.yellow { --icon-tint: linear-gradient(#eac64e,#a57e16); }
+.app-icon.green { --icon-tint: linear-gradient(#62cd9b,#22845d); }
+
+@media (max-width: 760px) {
+  .portfolio-desktop .desktop-topbar {
+    position: sticky;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 3px;
+    padding: max(.35rem, env(safe-area-inset-top)) .3rem .35rem;
+  }
+  .desktop-topbar .desktop-topbar-inner {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 3px;
+    padding: 0;
+  }
+  .desktop-topbar .portfolio-nav {
+    flex: 1;
+    min-width: 0;
+    padding: 2px;
+    border-radius: 999px;
+  }
+  .portfolio-nav ul { display: flex; flex-wrap: nowrap; justify-content: space-evenly; gap: 0; }
+  .portfolio-nav a { padding-inline: clamp(.15rem, 1vw, .65rem); font-size: clamp(.625rem, 2.6vw, .875rem); white-space: nowrap; }
+  .desktop-topbar :is(.theme-switch, .portfolio-search-shortcut) { flex: none; width: 38px; height: 44px; margin: 0; }
+}

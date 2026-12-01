@@ -22,15 +22,10 @@
 }
 .home-contact-portrait { width: clamp(2.3rem, 21cqw, 3.75rem); aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 .home-contact h2 { font-size: clamp(.95rem, 8cqw, 1.35rem); font-weight: 750; line-height: 1.15; }
-.home-contact p { margin-top: .25rem; color: var(--color-muted); font-size: clamp(.69rem, 4.8cqw, .875rem); }
 .home-contact-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; width: 100%; }
 .home-contact-actions a { display: grid; justify-items: center; align-content: center; gap: .15rem; min-height: 44px; background: var(--color-soft); border: 1px solid var(--color-line); border-radius: .75rem; font-size: .68rem; }
 .home-contact-actions svg { color: var(--color-ink); color: light-dark(#145bbb, #77afff); }
 .home-contact-actions a:hover { border-color: var(--color-muted); }
-@container (max-width: 198px) {
-  .home-contact-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .reference-grid .home-photos { padding: 0; position: relative; isolation: isolate; background: #25242a; }
 .home-photo-next, .home-photo-next img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .home-photo-next img { object-fit: cover; }
@@ -49,8 +44,7 @@
 @media (max-width: 640px) {
   .reference-grid .home-contact {
     min-height: 0;
-    overflow: auto;
-    justify-content: safe center;
+    justify-content: center;
   }
   .home-contact > * { flex-shrink: 0; }
   .home-contact-portrait { width: clamp(2rem, 21cqw, 3.75rem); }
@@ -86,3 +80,26 @@
 .technology-news-list a:hover { box-shadow: inset 0 0 0 1px var(--color-muted); }
 .technology-news-meta { color: var(--color-muted); font-size: .75rem; }
 .technology-news h3 { margin-block: .15rem; font-weight: 700; line-height: 1.25; }
+
+.reference-grid .intro-tile { padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+.reference-grid .intro-tile h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; }
+.reference-grid .intro-tile h2 span { color: inherit; }
+.reference-grid .intro-tile p { margin-top: .55rem; color: var(--color-muted); }
+
+@container (max-width: 198px) {
+  .home-contact-portrait { width: clamp(1.375rem, 19cqw, 2.3rem); }
+  .home-contact-actions { gap: .2rem; }
+  .home-contact-actions a {
+    min-height: 30px;
+    gap: 0;
+    border-radius: .45rem;
+    font-size: clamp(.5rem, 5cqw, .68rem);
+    white-space: nowrap;
+  }
+  .home-contact-actions svg, .home-contact-resume svg { width: 13px; height: 13px; flex: none; }
+  .home-contact .home-contact-resume { min-height: 30px; gap: .2rem; font-size: clamp(.57rem, 6cqw, .8rem); }
+}
+
+@media (max-width: 360px) {
+  .reference-grid .home-contact { padding: .35rem; gap: .25rem; }
+}
