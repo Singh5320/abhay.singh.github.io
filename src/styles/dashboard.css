@@ -14,3 +14,52 @@
 .reference-grid .reference-tile { border-radius:18px; border:1px solid color-mix(in srgb,var(--color-line) 75%,transparent); }
 .reference-grid .intro-tile { background:radial-gradient(ellipse at 95% 0%,#203b4466,transparent 70%),var(--color-surface); border-top:3px solid #54a99e; }
 .reference-grid .intro-tile h2 { letter-spacing:-.035em; }
+.reference-grid .home-inbox { grid-template-columns:minmax(0, 29%) minmax(0, 1fr); min-height:0; padding:0; align-self:start; background:var(--color-surface); }
+.home-inbox .reference-mail-sidebar { background:color-mix(in srgb,var(--color-soft) 20%,var(--color-surface)); }
+.home-inbox .reference-mail-content { min-width:0; }
+.home-inbox .reference-mail-content header { min-height:64px; }
+.inbox-messages { max-height:19rem; overflow-y:auto; scrollbar-color:var(--color-muted) var(--color-surface); }
+.inbox-message { display:grid; grid-template-columns:8px minmax(0,1fr); gap:10px; padding:0 14px; }
+.inbox-message:hover { background:color-mix(in srgb,var(--color-soft) 45%,var(--color-surface)); }
+.inbox-message:focus-visible { outline-offset:-3px; }
+.inbox-dot { width:8px; height:8px; border-radius:50%; margin-top:20px; }
+.inbox-message-copy { min-width:0; padding:13px 0; border-bottom:1px solid var(--color-line); font-size:.875rem; }
+.inbox-messages li:last-child .inbox-message-copy { border:0; }
+@media(max-width:400px) { .reference-grid .home-inbox { grid-template-columns:minmax(0,1fr); } .home-inbox .reference-mail-sidebar { display:none; } }
+.dashboard-motion > .reference-tile { transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms ease; }
+.dashboard-motion > a.reference-tile:hover { transform:translateY(-3px); box-shadow:0 12px 28px #0003; }
+.dashboard-drag-slot { min-width:0; cursor:grab; border-radius:18px; outline:1px dashed var(--color-muted); }
+.dashboard-drag-slot:active { cursor:grabbing; }
+.dashboard-drag-slot:has(.intro-tile,.switcher-tile,.newsletter-tile,.freeform-tile,.music-tile,.project-feature,.col-span-2) { grid-column:span 2; }
+.dashboard-drag-slot:has(.intro-tile,.music-tile) { grid-row:span 2; }
+.dashboard-drag-slot > div, .dashboard-drag-slot .reference-tile { height:100%; }
+@media(max-width:1023px) { .dashboard-drag-slot:has(.intro-tile,.music-tile) { grid-row:auto; } }
+@media(max-width:480px) { .dashboard-drag-slot:has(.search-tile) { grid-column:span 2; } }
+@media(prefers-reduced-motion:reduce) { .dashboard-motion > .reference-tile { transition:none; } .dashboard-motion > a.reference-tile:hover { transform:none; } }
+.dashboard-drag-slot:has(.live-location-tile) { grid-column:span 2; }
+@media(min-width:1280px) { .dashboard-drag-slot:has(.live-location-tile) { grid-column:span 1; } }
+.location-canvas {
+  position:relative;
+  min-height:145px;
+  overflow:hidden;
+  border-radius:12px;
+  border:1px solid #4d6571;
+  background:radial-gradient(ellipse at center,#304e59aa,transparent 70%),repeating-linear-gradient(32deg,transparent 0 25px,#68828d44 26px 28px,transparent 29px 54px),repeating-linear-gradient(120deg,#1c303a 0 20px,#2a4751 21px 23px,#1c303a 24px 61px);
+}
+.location-pin { position:absolute; top:50%; left:50%; translate:-50% -50%; width:14px; height:14px; border:2px solid #dce8ec; border-radius:50%; background:#718491; }
+.location-pin-live { background:#007dff; }
+.location-pin-live::before { content:''; position:absolute; inset:-4px; border:2px solid #3da9ff; border-radius:50%; animation:location-pulse 2s ease-out infinite; }
+@keyframes location-pulse { from { transform:scale(1); opacity:.85; } to { transform:scale(3); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .location-pin-live::before { animation:none; } }
+.location-streets {
+  background:linear-gradient(128deg,transparent 30%,#244f68 30.5%,#244f68 41%,transparent 41.5%),repeating-linear-gradient(27deg,transparent 0 23px,#7797a754 24px 26px,transparent 27px 53px),repeating-linear-gradient(117deg,#283f4a 0 29px,#627c8d 30px 32px,#283f4a 33px 49px);
+}
+
+.home-mail-folders { display: grid; gap: .2rem; }
+.home-mail-folders button { min-height: 44px; padding: .4rem .6rem; text-align: start; border-radius: var(--radius-control); }
+.home-mail-folders button:is(:hover,[aria-pressed="true"]) { background: var(--color-soft); }
+@media (max-width: 400px) {
+  .home-inbox .reference-mail-sidebar { display: block; padding: .4rem; border-bottom: 1px solid var(--color-line); }
+  .home-inbox .reference-mail-sidebar > p, .home-inbox .mail-lights { display: none; }
+  .home-mail-folders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

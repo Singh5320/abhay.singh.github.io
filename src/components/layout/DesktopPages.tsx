@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { AppWindow } from '../ui/AppWindow'
+import { ExperienceTimeline } from './ExperienceTimeline'
 
 const sections = [
   { title: 'Case Studies', path: '/case-studies', icon: '▣', color: 'blue', description: 'Problems, decisions, and outcomes' },
@@ -48,25 +49,6 @@ export function DesktopHome() {
   </>
 }
 
-const notes = [
-  ['About', 'Personal introduction and biography'],
-  ['Background', 'Education and career background'],
-  ['Interests', 'Interests and areas of curiosity'],
-  ['Current Role', 'Current professional role'],
-  ['Skills', 'Product management skills'],
-] as const
-
-export function NotesAbout() {
-  const [selected, setSelected] = useState(0)
-  return <><h1 className="sr-only">About</h1><AppWindow title="Notes" className="full-window">
-    <div className="notes-layout">
-      <aside className="app-sidebar"><span className="small-label">PORTFOLIO</span><div className="selected-row note-selected">▤ &nbsp; About Abhay</div><div className="sidebar-profile"><span className="tiny-avatar">AS</span><span>Abhay Singh<small>5 sections</small></span></div></aside>
-      <nav className="notes-list" aria-label="About sections"><h2>About Abhay</h2>{notes.map(([title,description],i)=><button key={title} type="button" aria-current={i===selected ? 'true' : undefined} onClick={()=>setSelected(i)} className={i===selected?'note-row active':'note-row'}><strong>{title}</strong><span>{description}</span></button>)}</nav>
-      <article className="note-content"><span className="small-label">CONTENT COMING SOON</span><h2>{notes[selected][0]}</h2><p>{notes[selected][1]} will be added here.</p><div className="note-rule" /><p className="text-muted">This section is reserved for verified personal details.</p></article>
-    </div>
-  </AppWindow></>
-}
-
 export function ProjectBrowser({kind}: {kind:'Case Studies'|'Products'}) {
   const [view,setView]=useState<'grid'|'list'>('grid')
   const [filter,setFilter]=useState('All')
@@ -88,5 +70,10 @@ export function WritingInbox() {
 
 export function ExperienceBoard() {
   const [zoom,setZoom]=useState(100)
-  return <><h1 className="sr-only">Experience</h1><AppWindow title="Experience" className="full-window" toolbar={<div className="zoom-controls"><button aria-label="Zoom out" disabled={zoom<=75} onClick={()=>setZoom(zoom-25)}>−</button><span>{zoom}%</span><button aria-label="Zoom in" disabled={zoom>=150} onClick={()=>setZoom(zoom+25)}>+</button></div>}><div className="experience-canvas dotted-board"><div className="experience-card" style={{width:`${zoom/100*320}px`,maxWidth:'100%'}}><span className="app-icon orange" aria-hidden="true">⌘</span><span className="small-label">PROFESSIONAL JOURNEY</span><h2>Experience coming soon</h2><p>Roles, milestones, and career details will be added here.</p></div><div className="board-caption">A space for the journey, one milestone at a time.</div></div></AppWindow></>
+  return <AppWindow title="Experience" className="full-window" toolbar={<div className="zoom-controls"><button type="button" aria-label="Zoom out" disabled={zoom<=75} onClick={()=>setZoom(zoom-25)}>−</button><span>{zoom}%</span><button type="button" aria-label="Zoom in" disabled={zoom>=150} onClick={()=>setZoom(zoom+25)}>+</button></div>}>
+    <div className="dotted-board">
+      <h1 className="px-6 pt-6 text-3xl font-semibold tracking-tight">Experience</h1>
+      <ExperienceTimeline zoom={zoom} />
+    </div>
+  </AppWindow>
 }

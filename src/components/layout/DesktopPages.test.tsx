@@ -4,12 +4,15 @@ import { MemoryRouter } from 'react-router'
 import { expect, it } from 'vitest'
 import { App } from '../../app/App'
 
-it('switches between About notes', async () => {
+it('opens a deep-linked About note and navigates between shareable notes', async () => {
   const user=userEvent.setup()
-  render(<MemoryRouter initialEntries={['/about']}><App /></MemoryRouter>)
-  await user.click(screen.getByRole('button',{name:/Background.*Education/}))
-  expect(screen.getByRole('heading',{name:'Background'})).toBeVisible()
-  expect(screen.getByText('Education and career background will be added here.')).toBeVisible()
+  render(<MemoryRouter initialEntries={['/about#engineering']}><App /></MemoryRouter>)
+  expect(screen.getByRole('link',{name:/The engineer in me/})).toHaveAttribute('aria-current', 'location')
+  const next = screen.getByRole('link',{name:/Beyond product/})
+  expect(next).toHaveAttribute('href', '/about#beyond-product')
+  await user.click(next)
+  expect(next).toHaveAttribute('aria-current', 'location')
+  expect(screen.getByRole('link',{name:'Let’s talk.'})).toHaveAttribute('href','https://www.linkedin.com/in/abhay-singh-b48317224/')
 })
 
 it('changes project categories and view without inventing entries', async () => {

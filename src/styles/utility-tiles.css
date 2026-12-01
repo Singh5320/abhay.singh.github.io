@@ -1,0 +1,140 @@
+.reference-grid .portfolio-search-tile, .reference-grid .office-hours-tile {
+  width: 100%;
+  max-width: 296px;
+  min-width: 0;
+  aspect-ratio: 1;
+  align-self: start;
+  justify-self: center;
+  border-radius: 32px;
+  background: var(--color-surface);
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+.portfolio-search-tile { display: grid; place-items: center; }
+.portfolio-keycaps { display: flex; gap: .45rem; }
+.portfolio-keycaps kbd {
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 6vw, 4.2rem);
+  aspect-ratio: 1;
+  border-radius: .8rem;
+  border: 1px solid var(--color-line);
+  background: linear-gradient(145deg, var(--color-soft), var(--color-surface));
+  color: var(--color-ink);
+  font: 650 clamp(.8rem, 2vw, 1.3rem) var(--font-sans);
+  box-shadow: 0 5px 0 var(--color-line), 0 8px 12px #0003, inset 0 1px #fff2;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.portfolio-keycaps kbd:last-child { font-size: clamp(1.15rem, 3vw, 1.9rem); }
+@media (hover: hover) {
+  .portfolio-search-tile:hover kbd { transform: translateY(-2px); box-shadow: 0 7px 0 var(--color-line), 0 12px 15px #0004; }
+}
+.portfolio-search-tile:active kbd { transform: translateY(3px); box-shadow: 0 2px 0 var(--color-line), 0 4px 5px #0002; }
+.portfolio-search-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .portfolio-keycaps { display: none; }
+  .portfolio-search-touch { display: grid; justify-items: center; gap: .45rem; font-weight: 650; }
+}
+.portfolio-search-arrow { width: 2rem; height: 2rem; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; }
+.portfolio-search-tile .portfolio-search-arrow { position: absolute; left: 1rem; bottom: 1rem; }
+.portfolio-search-shortcut { display: grid; place-items: center; margin: .5rem auto 0; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface); }
+.portfolio-search-shortcut:hover, .portfolio-search-field button:hover { background: var(--color-soft); }
+
+.portfolio-search-dialog {
+  position: fixed;
+  inset: min(12vh, 6rem) 0 auto;
+  margin: 0 auto;
+  width: min(38rem, calc(100% - 1.5rem));
+  max-height: min(35rem, calc(100dvh - 7rem));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-shell);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 18px 70px #0007;
+}
+.portfolio-search-dialog[open] { animation: search-enter 160ms ease-out both; }
+.portfolio-search-dialog[data-closing="true"] { animation: search-enter 160ms ease-in reverse both; }
+.portfolio-search-dialog::backdrop { background: #0009; animation: search-dim 160ms ease-out both; }
+.portfolio-search-dialog[data-closing="true"]::backdrop { animation-direction: reverse; }
+@keyframes search-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes search-dim { from { opacity: 0; } to { opacity: 1; } }
+.portfolio-search-panel { display: flex; flex-direction: column; max-height: inherit; }
+.portfolio-search-field { display: flex; align-items: center; gap: .65rem; padding: .65rem; border-bottom: 1px solid var(--color-line); }
+.portfolio-search-field svg { flex: none; }
+.portfolio-search-field input { flex: 1; width: 0; min-height: 2.75rem; padding-inline: .35rem; }
+.portfolio-search-field button { padding: .5rem .65rem; border-radius: var(--radius-control); font-size: .85rem; }
+.portfolio-search-results { overflow-y: auto; overscroll-behavior: contain; padding: .35rem; }
+.portfolio-search-result { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; padding: .65rem; border-radius: var(--radius-control); cursor: pointer; }
+.portfolio-search-result[aria-selected="true"], .portfolio-search-result:hover { background: var(--color-soft); }
+.portfolio-search-result p, .portfolio-search-result > span { color: var(--color-muted); font-size: .8rem; }
+.portfolio-search-empty { padding: .85rem 1rem; color: var(--color-muted); }
+
+.office-hours-tile { display: flex; flex-direction: column; gap: .45rem; }
+.office-hours-tile[data-expanded="true"] { aspect-ratio: auto; min-height: min(296px, 75vw); }
+.office-hours-header { display: flex; align-items: start; justify-content: space-between; }
+.office-hours-header .portfolio-search-arrow { min-width: 2rem; }
+.office-weekday { color: #fa876e; text-transform: uppercase; font-size: .76rem; font-weight: 750; letter-spacing: .08em; }
+.light-theme .office-weekday { color: #a63020; }
+.office-date { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 300; line-height: 1; }
+.office-agenda { margin-top: auto; display: grid; gap: .4rem; }
+.office-agenda li { border-left: 2px solid var(--color-line); padding-left: .5rem; color: var(--color-muted); font-size: .8rem; }
+.office-agenda span, .office-availability span { display: block; font-size: .75rem; }
+.office-availability { border-radius: var(--radius-control); background: color-mix(in srgb, #31a989 15%, var(--color-surface)); border-left: 3px solid #32a98a; }
+.office-availability button { display: block; width: 100%; min-height: 44px; text-align: start; padding: .4rem .55rem; font-size: .83rem; border-radius: var(--radius-control); transition: transform 100ms ease; }
+.office-availability button:is(:hover,:focus-visible) { background: color-mix(in srgb, #31a989 15%, transparent); }
+.office-availability button:active { transform: scale(.97); }
+.office-unavailable { border-radius: var(--radius-control); background: var(--color-conversation); color: var(--color-muted); padding: .55rem; font-size: .8rem; }
+.office-expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 200ms ease, opacity 200ms ease; }
+.office-hours-tile[data-expanded="true"] .office-expand { grid-template-rows: 1fr; opacity: 1; }
+.office-expand > div { overflow: hidden; padding-inline: .55rem; font-size: .8rem; }
+.office-expand a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; }
+.office-expand a span { margin-inline-start: .3rem; }
+.office-footer { color: var(--color-muted); font-size: .72rem; }
+@media (max-width: 480px) {
+  .portfolio-search-dialog { inset: .65rem 0 auto; max-height: calc(100dvh - 1.3rem); }
+  .reference-grid .office-hours-tile, .reference-grid .portfolio-search-tile,
+  .dashboard-drag-slot:has(.office-hours-tile), .dashboard-drag-slot:has(.portfolio-search-tile) { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-keycaps kbd, .office-expand, .office-availability button { transition: none; }
+  .portfolio-search-tile:is(:hover,:active) kbd { transform: none; }
+  .portfolio-search-dialog[open], .portfolio-search-dialog::backdrop { animation: none; }
+}
+
+.office-chai {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .55rem;
+  border-radius: var(--radius-control);
+  border-left: 3px solid #32a98a;
+  background: color-mix(in srgb, #31a989 18%, var(--color-surface));
+  font-size: .8rem;
+  font-weight: 700;
+}
+.office-chai span:last-child { margin-inline-start: auto; }
+.office-chai:is(:hover,:focus-visible) { background: color-mix(in srgb, #31a989 27%, var(--color-surface)); }
+
+.office-principle {
+  margin-block: .15rem .25rem;
+  border: 1px solid var(--color-line);
+  border-inline-start: 3px solid #e68f65;
+  border-radius: .75rem;
+  padding: .55rem .65rem;
+  background: color-mix(in srgb, #e68f65 9%, var(--color-surface));
+}
+.office-principle-label {
+  margin-bottom: .25rem;
+  color: var(--color-muted);
+  font-size: .65rem;
+  font-weight: 750;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.office-principle > p:not(.office-principle-theme) { font-size: .88rem; font-weight: 650; line-height: 1.3; }
+.office-principle figcaption { margin-top: .35rem; font-size: .73rem; font-weight: 650; }
+.office-principle figcaption span, .office-principle-theme { color: var(--color-muted); font-weight: 400; }
+.office-principle-theme { margin-top: .12rem; font-size: .7rem; }
+.reference-grid .office-hours-tile { aspect-ratio: auto; }

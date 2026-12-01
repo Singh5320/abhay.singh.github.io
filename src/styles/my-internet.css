@@ -1,0 +1,34 @@
+.my-internet { display: grid; align-content: start; gap: .65rem; }
+.my-internet-header h2 { font-size: 1.2rem; font-weight: 750; letter-spacing: -.02em; }
+.my-internet-header p { color: var(--color-muted); font-size: .85rem; }
+.my-internet-collection { display: flex; align-items: center; gap: .5rem; padding-top: .55rem; border-top: 1px solid var(--color-line); }
+.my-internet-collection h3 { font-weight: 700; font-size: .9rem; }
+.my-internet-collection a { margin-inline-start: auto; color: var(--color-muted); font-size: .78rem; }
+.my-internet-collection a:hover { text-decoration: underline; }
+.my-internet-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; border: 1px solid #ffffff24; background: #40414b; color: #fff; }
+.my-internet-icon[data-icon="notion"] { background: #efefef; color: #17171b; }
+.my-internet-icon[data-icon="github"] { background: #25262e; }
+.my-internet-icon[data-icon="reading"] { background: #955429; }
+.my-internet-icon[data-icon="podcasts"] { background: #663eaa; }
+.my-internet-icon[data-icon="design"] { background: #286c68; }
+.my-internet-icon[data-icon="books"] { background: #9a3f55; }
+.my-internet-panel { height: 15rem; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-conversation); scrollbar-color: var(--color-muted) transparent; }
+.my-internet-panel ul { animation: internet-appear 150ms ease-out; }
+@keyframes internet-appear { from { opacity: .45; } to { opacity: 1; } }
+.my-internet-resource { display: flex; align-items: center; gap: .45rem; height: 47px; padding: 0 .5rem; }
+.my-internet-panel li + li { border-top: 1px solid var(--color-line); }
+.my-internet-resource:hover { background: var(--color-soft); }
+.my-internet-resource:focus-visible { outline-offset: -3px; }
+.my-internet-row-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: .45rem; background: var(--color-soft); color: var(--color-muted); flex: none; }
+.my-internet-row-icon svg { width: 15px; height: 15px; }
+.my-internet-resource-text { display: grid; flex: 1; min-width: 0; }
+.my-internet-resource-text > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.my-internet-resource-text strong { font-size: .83rem; font-weight: 650; }
+.my-internet-resource-text > span, .my-internet-external, .my-internet-pin { color: var(--color-muted); font-size: .73rem; }
+.my-internet-pin { font-size: .65rem; }
+.my-internet-dock { display: grid; grid-template-columns: repeat(6, 44px); gap: .2rem; justify-self: start; background: var(--color-conversation); padding: .25rem; border-radius: var(--radius-panel); border: 1px solid var(--color-line); }
+.my-internet-dock button { position: relative; display: grid; justify-items: center; align-items: start; min-height: 47px; padding-top: 3px; border-radius: 9px; }
+.my-internet-dock button:hover { background: var(--color-soft); }
+.my-internet-dock button[aria-selected="true"]::after { content: ''; position: absolute; bottom: 4px; width: 12px; height: 3px; border-radius: 999px; background: var(--color-ink); }
+@media (max-width: 360px) { .my-internet-dock { width: 100%; grid-template-columns: repeat(6,minmax(0,1fr)); } .my-internet-pin { display: none; } }
+@media (prefers-reduced-motion: reduce) { .my-internet-panel ul { animation: none; } }

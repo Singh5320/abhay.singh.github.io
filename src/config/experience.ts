@@ -1,0 +1,16 @@
+export const experience = [
+  { org: 'IndieBox Productions', role: 'Good Time project', dates: 'Jul 2026 – Present', summary: 'Started a college initiative focused on event production and brand management.' },
+  { org: 'Marquee Fellowship Program', role: 'Investment Associate', dates: 'Dec 2025 – Nov 2026', summary: '' },
+  { org: 'IEEE NSUT', role: 'Executive Committee Member', dates: 'Apr 2025 – Aug 2026', summary: '' },
+  { org: 'Wayspire', role: 'Product Growth Associate', dates: 'Nov 2025 – Mar 2026', summary: 'Researched learner needs across 100+ interactions and worked with product, operations, and mentorship teams to refine upskilling programs.' },
+  { org: 'Minimalist', role: 'Product Strategy Intern', dates: 'Oct 2025 – Dec 2025', summary: 'Benchmarked 20+ skincare products and synthesized 100+ feedback points to inform positioning and marketing decisions.' },
+  { org: 'Minimalix', role: 'Founder’s Office Intern', dates: 'Nov 2025', summary: 'Analyzed 50+ customer interactions and worked across design, operations, and business to improve service delivery.' },
+  { org: 'ASME NSUT', role: 'Executive Committee Member', dates: 'Sep 2023 – Nov 2025', summary: 'Worked with an engineering student team on a drone project and helped organize 5+ technical workshops and initiatives.' },
+  { org: 'Resonanz NSUT', role: 'Head of Sponsorship', dates: 'Aug 2025 – Oct 2025', summary: 'Led a 15+ person team, managed partnerships with 10+ brands, and planned sponsor activations across 30+ events.' },
+  { org: 'Ik Noor Sewa Foundation', role: 'Core Team Lead', dates: 'Aug 2025 – Oct 2025', summary: 'Coordinated 20+ volunteers and led 10+ education and community initiatives that reached 200+ beneficiaries.' },
+  { org: 'eCell NSUT', role: 'Head of Public Relations', dates: 'Jul 2025 – Oct 2025', summary: 'Led E-Summit outreach to 50+ startups, industry leaders, and media partners. The summit recorded 1,000+ registrations.' },
+  { org: 'US Medicare', role: 'Product Manager', dates: 'May 2025 – Jul 2025', summary: 'Managed the lifecycle of 5+ medical equipment products, working on strategy, positioning, and customer adoption.' },
+  { org: 'Moksha NSUT', role: 'Senior Coordinator', dates: 'Feb 2025 – Apr 2025', summary: 'Coordinated sponsorship and on-site brand activations for partners including Delhi Capitals, Rapido, Red Bull, and HPCL.' },
+  { org: 'Resonanz NSUT', role: 'Event Coordinator', dates: 'Sep 2024 – Oct 2024', summary: 'Coordinated event logistics and on-site sponsor branding, including activations for Red Bull.' },
+  { org: 'NSS NSUT CELL', role: 'Volunteer', dates: 'Jan 2024 – Jul 2024', summary: 'Supported community service through cleanliness drives, health camps, and educational outreach.' },
+]

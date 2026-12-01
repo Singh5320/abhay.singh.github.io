@@ -1,43 +1,136 @@
-import { useState } from 'react'
+import { MyInternetTile } from './MyInternetTile'
+import { linkedInPosts, parseLinkedInFeed } from '../../config/linkedInPosts'
+import { contact } from '../../config/homeCards'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { navigation } from '../../config/navigation'
-
-const apps = [
-  { name:'Case Studies', icon:'▣', color:'blue', path:'/case-studies', subtitle:'Problems, decisions, and outcomes' },
-  { name:'Products', icon:'◈', color:'purple', path:'/products', subtitle:'Products and experiments' },
-  { name:'Writing', icon:'≡', color:'orange', path:'/writing', subtitle:'Articles and reflections' },
-  { name:'About', icon:'◎', color:'green', path:'/about', subtitle:'Background and interests' },
-]
+import { SearchTile } from './PortfolioSearch'
+import { OfficeHoursTile } from './OfficeHoursTile'
+import { experience } from '../../config/experience'
+import { ExperienceTimeline } from './ExperienceTimeline'
+import { MusicTile } from './MusicTile'
+import { LocationTile } from './LocationTile'
+import { DashboardGrid } from './DashboardGrid'
+import { PhotoBooth } from './PhotoBooth'
+import { PhotosTile } from './PhotosTile'
+import { ContactTile } from './ContactTile'
+import '../../styles/home-cards.css'
+import { BooksTile } from '../../pages/BooksPage'
+import portrait from '../../assets/abhay-portrait.png'
 
 function Lights() { return <span className="traffic-lights" aria-hidden="true"><i/><i/><i/></span> }
 
 export function HomeDashboard() {
-  const [app,setApp]=useState(0)
-  const [query,setQuery]=useState('')
-  const today=new Date()
-  const day=new Intl.DateTimeFormat('en',{weekday:'long',timeZone:'Asia/Kolkata'}).format(today)
-  const date=new Intl.DateTimeFormat('en',{day:'numeric',timeZone:'Asia/Kolkata'}).format(today)
-  const matches=navigation.filter(item=>item.label.toLowerCase().includes(query.toLowerCase()))
-  return <><h1 className="sr-only">Home</h1><div className="reference-grid">
+  const [mailbox, setMailbox] = useState<'inbox' | 'newsletter'>('inbox')
+  const [posts, setPosts] = useState(linkedInPosts)
+
+  useEffect(() => {
+    const endpoint = import.meta.env.VITE_LINKEDIN_FEED_URL?.trim()
+    if (!endpoint) return
+    const controller = new AbortController()
+    const timeout = AbortSignal.timeout(8000)
+    const signal = AbortSignal.any([controller.signal, timeout])
+    void fetch(endpoint, { signal, cache: 'no-store', credentials: 'omit' })
+      .then(response => {
+        if (!response.ok) throw new Error('LinkedIn feed unavailable')
+        return response.json()
+      })
+      .then(payload => {
+        if (!signal.aborted) setPosts(parseLinkedInFeed(payload))
+      })
+      .catch(() => { /* Keep the saved snapshot when the live feed is unavailable. */ })
+    return () => controller.abort()
+  }, [])
+
+  const linkedin = contact.linkedin
+  const activity = linkedin ? new URL('recent-activity/all/', linkedin).href : undefined
+  return <><h1 className="sr-only">Home</h1><DashboardGrid>
     <section className="reference-tile intro-tile">
-      <h2><strong>Abhay Singh</strong><br/><span>Product management portfolio</span></h2>
+      <h2><strong>Hey, I'm Abhay 😏</strong></h2>
       <div className="intro-divider"/>
       <p>Welcome to my personal website.</p>
-      <p className="text-muted">My introduction and background will be added here.</p>
-      <p className="text-muted">Explore the windows below for case studies, products, writing, and experience. Portfolio content is coming soon.</p>
+      <p className="text-muted">Mech engineer still figuring things out, with a PM brain that won't shut up. Learning something new every day and loving it.</p>
+      <p className="text-muted">Built this Apple bento box from scratch with a lil help from AI. Still learning, so if something's broken, I'll fix it 😅</p>
+      <p className="text-muted">Obsessed with Steve Jobs since I was a kid. He taught me great products are about knowing what to cut, and I'm still learning how to say no 😌</p>
+      <figure className="mt-6 border-l-2 border-line pl-4">
+        <blockquote className="text-muted italic">“People think focus means saying yes to the thing you've got to focus on. But that's not what it means at all. It means saying no to the hundred other good ideas that there are.”</blockquote>
+        <figcaption className="mt-2 text-sm text-muted">— Steve Jobs</figcaption>
+      </figure>
     </section>
-    <Link to="/about" className="reference-tile portrait-tile" aria-label="About Abhay Singh"><span className="portrait-initials">AS</span><span className="portrait-label">Portrait coming soon</span><span className="portrait-orb" aria-hidden="true"/></Link>
-    <section className="reference-tile calendar-tile"><p className="calendar-day">{day}</p><p className="calendar-date">{date}</p><div className="calendar-items"><div><strong>Contact details</strong><span>Coming soon</span></div><div><strong>Office hours</strong><span>Not configured</span></div></div><p className="tile-footnote">Availability has not been added.</p></section>
-    <section className="reference-tile switcher-tile"><div className="switcher-title"><span className={`mini-app ${apps[app].color}`} aria-hidden="true">{apps[app].icon}</span>{apps[app].name}</div><Link to={apps[app].path} className="switcher-card"><strong>{apps[app].subtitle}</strong><span>Open {apps[app].name.toLowerCase()} · Content coming soon</span></Link><div className="switcher-dock" aria-label="Choose a portfolio app">{apps.map((item,i)=><button key={item.name} type="button" aria-label={`Show ${item.name}`} aria-pressed={app===i} onClick={()=>setApp(i)} className={app===i?'dock-choice active':'dock-choice'}><span className={`app-icon ${item.color}`} aria-hidden="true">{item.icon}</span></button>)}</div></section>
-    <section className="reference-tile newsletter-tile"><div className="reference-mail-sidebar"><div className="mail-lights"><Lights/></div><span className="small-label">Favourites</span><Link to="/writing" className="selected-row">▤ &nbsp; Inbox</Link><Link to="/case-studies">☆ &nbsp; Case studies</Link><Link to="/products">◇ &nbsp; Products</Link></div><div className="reference-mail-content"><header><div><h2>Inbox</h2><p>Writing &amp; product thinking</p></div><Link to="/writing" className="blue-pill">Open</Link></header><div className="mail-items">{apps.slice(0,3).map(item=><Link key={item.path} to={item.path}><strong>{item.name}</strong><span>{item.subtitle}</span><small>Content coming soon</small></Link>)}</div></div></section>
-    <section className="reference-tile freeform-tile"><header className="reference-toolbar"><Lights/><span>▢ &nbsp; ◇ &nbsp; ▧ &nbsp; ✎</span><Link to="/experience" aria-label="Open experience board">⤢</Link></header><div className="dotted-board reference-board"><span className="small-label">PROFESSIONAL JOURNEY</span><Link to="/experience" className="career-note"><span className="mini-app orange" aria-hidden="true">⌘</span><div><strong>Experience</strong><p>Roles and milestones<br/>coming soon</p></div></Link><div className="career-track">Experience timeline</div><div className="career-axis"/><p className="tile-footnote">Career details have not been added.</p></div></section>
-    <Link to="/about" className="reference-tile photobooth-tile"><span className="widget-title">▣ &nbsp; Profile</span><span className="photo-icon" aria-hidden="true">▧</span><span className="tile-footnote">View profile</span></Link>
-    <section className="reference-tile gallery-tile"><span className="widget-title">Photos</span><div className="photo-stack" aria-hidden="true"><i/><i/><i/></div><span className="tile-footnote">Your photos coming soon</span></section>
-    <section className="reference-tile music-tile"><div className="music-banner"><span className="widget-title">● &nbsp; Personal playlists</span><div className="music-heading"><span className="album-placeholder" aria-hidden="true">♫</span><div><span className="small-label">PLAYLIST</span><h2>Music &amp;<br/>inspiration</h2><p>Playlist not connected</p></div></div></div><div className="music-empty"><span className="small-label">TITLE</span><div className="empty-music-row">Your favourite tracks will appear here.</div><p className="tile-footnote">No music service connected.</p></div></section>
-    <section className="reference-tile map-tile"><span className="widget-title">◎ &nbsp; Location</span><div className="map-grid" aria-hidden="true"><span>?</span></div><span className="tile-footnote">Location not provided</span></section>
-    <Link to="/about" className="reference-tile contact-tile"><span className="contact-avatar" aria-hidden="true">AS</span><h2>Abhay Singh</h2><p>Contact details coming soon</p><span className="contact-chip">About me</span></Link>
+    <Link to="/about" className="reference-tile portrait-tile" aria-label="About Abhay Singh">
+      <img src={portrait} alt="Portrait of Abhay Singh" width="1254" height="1254" className="absolute inset-0 size-full object-cover object-center max-[480px]:object-[50%_30%]" />
+      <span className="portrait-orb" aria-hidden="true" />
+    </Link>
+    <OfficeHoursTile />
+    <MyInternetTile />
+    <section aria-labelledby="home-inbox-title" className="reference-tile newsletter-tile home-inbox">
+      <aside className="reference-mail-sidebar">
+        <div className="mail-lights"><Lights /></div>
+        <p className="mb-2 text-xs font-semibold text-muted">Favourites</p>
+        <div className="home-mail-folders" role="group" aria-label="Mailbox folders">
+          <button type="button" aria-pressed={mailbox === 'inbox'} onClick={() => setMailbox('inbox')}>
+            <span aria-hidden="true" className="text-[#279aff]">▣</span> Inbox
+          </button>
+          <button type="button" aria-pressed={mailbox === 'newsletter'} onClick={() => setMailbox('newsletter')}>
+            <span aria-hidden="true" className="text-[#ffad32]">☆</span> Newsletter
+          </button>
+        </div>
+      </aside>
+      <div className="reference-mail-content">
+        <header>
+          <div><h2 id="home-inbox-title">{mailbox === 'inbox' ? 'Inbox' : 'Newsletter'}</h2>{mailbox === 'inbox' && <p>Posts by Abhay Singh</p>}</div>
+          {linkedin && <a href={linkedin} className="blue-pill font-semibold hover:bg-[#087de0]">Follow on LinkedIn</a>}
+        </header>
+        <ul key={mailbox} className="inbox-messages" aria-label={mailbox === 'inbox' ? 'Inbox messages' : 'Newsletter messages'} tabIndex={0}>
+          {mailbox === 'newsletter' ? (
+          <li>
+            <Link to="/newsletter" className="inbox-message">
+              <span aria-hidden="true" className="inbox-dot bg-[#008bff]" />
+              <span className="inbox-message-copy">
+                <span className="flex justify-between gap-2"><strong>Newsletter</strong><span className="text-xs text-muted">Pinned</span></span>
+                <span className="block text-sm text-muted">A newsletter is in the works.</span>
+              </span>
+            </Link>
+          </li>
+          ) : <>
+          {posts.map(post => (
+            <li key={post.url}>
+              <a className="inbox-message" href={post.url}>
+                <span aria-hidden="true" className="inbox-dot" />
+                <span className="inbox-message-copy">
+                  <span className="flex flex-wrap justify-between gap-x-2"><strong>{contact.name}</strong>{post.date && <time className="text-xs text-muted" dateTime={post.date}>{post.date}</time>}</span>
+                  <span className="block">{post.title}</span>
+                  {post.excerpt && <span className="block text-sm text-muted">{post.excerpt}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+          {!posts.length && activity && <li>
+            <a className="inbox-message" href={activity}>
+              <span aria-hidden="true" className="inbox-dot" />
+              <span className="inbox-message-copy">
+                <strong>Read my posts on LinkedIn</strong>
+                <span className="block text-sm text-muted">Browse my recent activity.</span>
+              </span>
+            </a>
+          </li>}
+          </>}
+        </ul>
+      </div>
+    </section>
+    <section className="reference-tile freeform-tile">
+      <header className="reference-toolbar"><Lights/><span>Experience</span><Link to="/experience" aria-label="Open experience board">⤢</Link></header>
+      <div className="dotted-board h-full">
+        <ExperienceTimeline compact />
+        <Link to="/experience" className="text-link mx-5 mb-5">View all {experience.length} roles</Link>
+      </div>
+    </section>
+    <PhotoBooth />
+    <PhotosTile />
+    <MusicTile />
+    <LocationTile />
+    <ContactTile />
     <Link to="/products" className="reference-tile project-feature"><span className="small-label">PRODUCTS &amp; EXPERIMENTS</span><span aria-hidden="true" className="project-art">◈</span><h2>A place for<br/>what’s next.</h2><p>Projects coming soon</p></Link>
-    <Link to="/writing" className="reference-tile reading-tile"><span className="widget-title">Reading &amp; writing</span><div className="book-stack" aria-hidden="true"><i/><i/><i/></div><p>Reading list coming soon</p></Link>
-    <section className="reference-tile search-tile"><label htmlFor="portfolio-search">Search the portfolio</label><input id="portfolio-search" type="search" placeholder="Find a section…" value={query} onChange={e=>setQuery(e.target.value)}/><div className="search-results" aria-live="polite">{query ? matches.length ? matches.map(item=><Link to={item.path} key={item.path}>{item.label}</Link>) : <p>No sections found.</p> : <span className="tile-footnote">Home, case studies, products, experience, writing, about</span>}</div></section>
-  </div></>
+    <BooksTile />
+    <SearchTile />
+  </DashboardGrid></>
 }

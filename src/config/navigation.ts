@@ -7,6 +7,7 @@ export const navigation = [
   { path: '/about', label: 'About' },
   { path: '/projects', label: 'Projects' },
   { path: '/newsletter', label: 'Newsletter' },
+  { path: '/books', label: 'Books' },
 ] as const
 
 export const mainNavigation = ['/', '/about', '/writing', '/projects', '/newsletter'].map(

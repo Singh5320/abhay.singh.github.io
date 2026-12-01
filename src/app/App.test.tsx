@@ -5,6 +5,16 @@ import { describe, expect, it } from 'vitest'
 import { App } from './App'
 
 describe('portfolio navigation', () => {
+  it('opens the full Experience board from Home without highlighting Projects', async () => {
+    const user = userEvent.setup()
+    render(<MemoryRouter><App /></MemoryRouter>)
+    expect(within(screen.getByRole('region', { name: 'Career timeline' })).getAllByRole('listitem')).toHaveLength(14)
+    await user.click(screen.getByRole('link', { name: 'View all 14 roles' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Experience' })).toBeVisible()
+    const nav = within(screen.getByRole('navigation', { name: 'Main navigation' }))
+    expect(nav.getByRole('link', { name: 'Projects' })).not.toHaveClass('bg-soft')
+    expect(within(screen.getByRole('region', { name: 'Career timeline' })).getAllByRole('listitem')).toHaveLength(14)
+  })
   it('shows the five main destinations and maintains active links, titles, and focus', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><App /></MemoryRouter>)
@@ -12,9 +22,9 @@ describe('portfolio navigation', () => {
     expect(nav.getAllByRole('link').map(link => link.textContent)).toEqual(['Home', 'About', 'Writing', 'Projects', 'Newsletter'])
     for (const label of ['About', 'Writing', 'Projects', 'Newsletter', 'Home']) {
       await user.click(nav.getByRole('link', { name: label }))
-      expect(screen.getByRole('heading', { level: 1, name: label })).toBeVisible()
+      expect(screen.getByRole('heading', { level: 1, name: label === 'About' ? 'A little about me.' : label === 'Writing' ? 'Notes on product, business, and building things.' : label === 'Newsletter' ? 'Abhay Singh · Newsletter' : label })).toBeVisible()
       expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page')
-      expect(document.title).toBe(`${label} | Product Management Portfolio`)
+      expect(document.title).toBe(label === 'About' ? 'About Abhay Singh' : `${label} | Product Management Portfolio`)
       expect(screen.getByRole('main')).toHaveFocus()
     }
   })
@@ -36,7 +46,7 @@ describe('portfolio navigation', () => {
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveFocus()
     await user.keyboard('{Enter}')
     expect(screen.getByRole('main')).toHaveFocus()
-    expect(screen.getByRole('heading', { level: 1, name: 'Writing' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: 'Notes on product, business, and building things.' })).toBeVisible()
   })
 
   it('offers recovery from unknown URLs', async () => {
