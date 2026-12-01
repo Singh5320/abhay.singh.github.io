@@ -60,11 +60,19 @@
 .home-photo-details { position: absolute; z-index: 3; inset-inline: .5rem; bottom: 3.5rem; padding: .55rem; border-radius: .75rem; font-size: .78rem; max-height: calc(100% - 6rem); overflow: auto; }
 .home-photo-details p, .home-photo-details time { margin-top: .2rem; display: block; }
 @media (max-width: 640px) {
-  .reference-grid .home-contact, .dashboard-drag-slot:has(.home-contact) { grid-column: span 2; }
-}
-@media (max-width: 420px) {
-  .reference-grid .home-photos, .reference-grid .booth-tile,
-  .dashboard-drag-slot:has(.home-photos), .dashboard-drag-slot:has(.booth-tile) { grid-column: span 2; }
+  .reference-grid .home-contact {
+    min-height: 0;
+    overflow: auto;
+    justify-content: safe center;
+  }
+  .home-contact > * { flex-shrink: 0; }
+  .home-contact-portrait { width: clamp(2rem, 21cqw, 3.75rem); }
+  .reference-grid .booth-tile { padding: clamp(.5rem, 2.5vw, 1rem); gap: .25rem; }
+  .booth-tile .booth-tile-title { font-size: .75rem; }
+  .booth-tile .booth-camera-art { width: clamp(2.5rem, 14vw, 5rem); min-height: 0; }
+  .booth-tile .booth-tile-bottom { font-size: .65rem; gap: .2rem; }
+  .booth-tile .booth-tile-bottom > span { padding: .15rem .3rem; }
+  .home-photo-dots { max-width: calc(100% - 5.5rem); gap: .15rem; padding: .2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .home-photo-arriving { opacity: 0; }
 .home-photo-arriving.home-photo-loaded { animation: none; } }

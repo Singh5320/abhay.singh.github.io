@@ -44,6 +44,3 @@
 .find-my-attribution:hover { text-decoration:underline; }
 @keyframes find-my-pulse { 0%, 100% { transform:scale(.82); opacity:.6; } 50% { transform:scale(1.06); opacity:1; } }
 @media(prefers-reduced-motion: reduce) { .find-my-halo { animation:none; } }
-@media(max-width: 640px) {
-  .reference-grid .find-my-tile, .dashboard-drag-slot:has(.find-my-tile) { grid-column:span 2; }
-}
