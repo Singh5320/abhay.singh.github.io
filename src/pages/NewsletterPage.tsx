@@ -165,6 +165,11 @@ export function NewsletterPage({ config = newsletter }: { config?: NewsletterCon
             </IssueLink>
           )}
           {visibleMessages > config.intro.length && <MessageBubble><TypedText text={invitation} /></MessageBubble>}
+          {visibleMessages > config.intro.length && config.posts?.map(post => (
+            <a key={post.url} href={post.url} className="newsletter-issue-preview" target="_blank" rel="noopener noreferrer">
+              <div><p>From my LinkedIn</p><strong>{post.title}</strong><p>{post.description}</p><p>Read on LinkedIn ↗</p></div>
+            </a>
+          ))}
         </div>
         {config.provider && <div className="newsletter-composer"><Signup provider={config.provider} /></div>}
       </>}
@@ -182,6 +187,9 @@ export function NewsletterPage({ config = newsletter }: { config?: NewsletterCon
             {showArchive ? <Link to="/newsletter">Back to newsletter</Link> : (issues.length > 0 || config.archiveUrl) && <IssueLink url={archive}>Show all</IssueLink>}
           </div>
           {issues.length ? <IssueList issues={showArchive ? issues : issues.slice(0, 8)} /> : <p>No newsletter issues have been published yet.</p>}
+          {!!config.posts?.length && <ul className="newsletter-issue-list">
+            {config.posts.map(post => <li key={post.url}><a href={post.url} target="_blank" rel="noopener noreferrer"><strong>{post.title}</strong><span>LinkedIn ↗</span></a></li>)}
+          </ul>}
         </section>
       </div>
     </article>

@@ -25,6 +25,7 @@ export type NewsletterConfig = {
   archiveUrl?: string
   provider?: SignupProvider
   issues: readonly NewsletterIssue[]
+  posts?: readonly { title: string; url: string; description: string }[]
 }
 
 export const newsletter: NewsletterConfig = {
@@ -37,4 +38,9 @@ export const newsletter: NewsletterConfig = {
     'Expect notes on customer behaviour, ideas worth testing, and experiments I’m working through.',
   ],
   issues: [],
+  posts: [{
+    title: 'The seven people you meet on Product LinkedIn',
+    url: 'https://www.linkedin.com/posts/abhay-singh-b48317224_productmanagement-productthinking-productdesign-share-7534279059321638912-1x7L/',
+    description: 'From biryani teardowns to adding a chatbot to every problem—a lighthearted look at familiar product habits. Which one are you?',
+  }],
 }
